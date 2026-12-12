@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils.text import slugify
 import re
+from django.conf import settings
 
 # Create your models here.
 # Models нужна чтоб создавать базу данных, то есть SQL-таблицы
@@ -14,17 +15,31 @@ import re
 #        View- передает эту дату базу на фронтенд
 #        Templates- то что выводится на экран
 
+class Restaurant(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='restaurants')
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(unique=True, blank=True)
+    telegram_bot_token = models.CharField(max_length=255, blank=True, null=True)
+    telegram_chat_id = models.CharField(max_length=120, blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __save__(self, *args, **kwargs):
+        if not self.slug:
+            self.slug =  slugify(self.name)
+        return super(Category, self).save(*args, **kwargs)
+
 class Category(models.Model):
     name = models.CharField(max_length=56)
     slug = models.CharField(max_length=56, blank=True)
     is_menu = models.BooleanField(default=True, choices=[
         (True, 'Menuda chiqadi'),
-        (False, 'Menudf chiqmaydi'),
+        (False, 'Menuda chiqmaydi'),
     ])
     is_active = models.BooleanField(default = True, choices=[
         (True, 'Category Faol'),
         (False, 'Category Mavjudmas')
     ])
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='categories', null=True, blank=True)
     
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -38,10 +53,7 @@ class Category(models.Model):
         verbose_name = 'Category'
         verbose_name_plural = 'Categories'
     
-    
-    
      
-    
 class Menu(models.Model):
     image = models.ImageField(upload_to='menu/')
     name = models.CharField(max_length=255)
@@ -53,6 +65,8 @@ class Menu(models.Model):
     info = models.TextField()
     price = models.PositiveBigIntegerField(default = 50000)
     discount = models.SmallIntegerField(default = 0, verbose_name='Skidka (0-100%)')
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='menu_items', null=True, blank=True)
+    prep_time = models.PositiveSmallIntegerField(default=15, verbose_name='Время готовки (мин)')
     
     def get_raw_price(self):
         return int(self.price * (1 - self.discount / 100))
@@ -69,9 +83,7 @@ class Menu(models.Model):
     class Meta:
         verbose_name = 'Ovqat'
         verbose_name_plural = 'Ovqatlar'
-        
-        
-        
+          
         
 class Branch(models.Model):
     name = models.CharField(max_length=100)
@@ -83,15 +95,14 @@ class Branch(models.Model):
         (True, 'Filial toxtamasdan ishlaydi'),
         (False, 'Filial toxtab ishlamaydi')
     ])
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='branches', null=True, blank=True)
     
     def get_time(self):
         return f'{self.start_time.strftime("%H:%M")}-{self.end_time.strftime("%H:%M" )}'
     
-            
     def get_phone(self):
         if not self.phone:
             return '---'
-        
         
         p = re.sub(r'\D', '', str(self.phone))
         if len(p) == 9:
@@ -100,27 +111,22 @@ class Branch(models.Model):
             return f"+{p[:3]} ({p[3:5]}) {p[5:8]}-{p[8:10]}-{p[10:]}"
         return p
     
-    
     def get_int_workers(self):
         amount = self.xodimlar.count() 
         return f"{amount:,}"
     
-    
     def get_workers(self):
         return self.get_int_workers() 
     
-    
     def __str__(self):
-             return f'{self.name}'
-    
+             return f'{self.name}'    
     class Meta:
         verbose_name = 'Branch'
         verbose_name_plural = 'Branches'
-    
-     
-     
+       
         
 class Xodim(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='staff_profile')
     image = models.ImageField(upload_to='xodim/')
     position = models.CharField(max_length=10, choices=[
         ('chef', 'Bosh Oshpaz(Chef)'),
@@ -142,13 +148,12 @@ class Xodim(models.Model):
         return f'{self.fio}'
 
 
-
-
     
 class Savat(models.Model):
     ovqat = models.ForeignKey(Menu, on_delete=models.CASCADE)
     quantity = models.PositiveSmallIntegerField(default=1)
     total_price = models.PositiveIntegerField(default=0, null=True,blank=True, editable=False)
+    session_key = models.CharField(max_length=40, db_index=True, null=True, blank=True)
 
     def get_total_price(self):
         return f"{self.total_price:,}"
@@ -163,4 +168,34 @@ class Savat(models.Model):
     class Meta:
         verbose_name = 'Savat'
         verbose_name_plural = 'Savatchadagi narsalar'
+    
+    
+class Order(models.Model):
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='orders')
+    branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name='orders')
+    customer_name = models.CharField(max_length=120)
+    customer_phone = models.CharField(max_length=30)
+    order_type = models.CharField(max_length=15, choices=[
+        ('delivery', 'Yetkazib berish'), 
+        ('pickup', 'Olib ketish'), 
+        ('dine_in', 'Zalda')])
+    status = models.CharField(max_length=15, default='new', choices=[
+        ('new', 'Yangi'), 
+        ('cooking', 'Tayyorlanmoqda'), 
+        ('ready', 'Tayyor'), 
+        ('on_way', 'Yo‘lda'), 
+        ('completed', 'Yakunlandi'), 
+        ('cancelled', 'Bekor qilindi')])
+    courier = models.ForeignKey(Xodim, on_delete=models.SET_NULL, null=True, blank=True, related_name='deliveries')
+    total_price = models.PositiveBigIntegerField(default=0)
+    is_paid = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    menu_item = models.ForeignKey(Menu, on_delete=models.PROTECT)
+    quantity = models.PositiveSmallIntegerField(default=1)
+    unit_price = models.PositiveBigIntegerField()
+    
     

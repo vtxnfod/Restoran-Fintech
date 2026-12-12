@@ -1,12 +1,28 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Category, Menu, Branch, Xodim, Savat
-
-
-
+from .models import Category, Menu, Branch, Xodim, Savat, Order, OrderItem,Restaurant
 admin.site.register(Savat)
+class OrderItemInline(admin.TabularInline):
+    model=OrderItem
+    max_num=1
+    readonly_fields = ['unit_price']
+    
+    
+@admin.register(Restaurant)
+class RestaurantAdmin(admin.ModelAdmin):
+    list_display = ['id', 'name', 'slug', 'owner', 'created_at']
+    list_display_links = ['id', 'name']
+    search_fields = ['name', 'slug', 'owner__username']
 
-
+    
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ['id', 'restaurant', 'branch', 'customer_name', 'order_type', 'status', 'total_price', 'is_paid', 'created_at']
+    list_display_links = ['id', 'customer_name']
+    list_filter = ['status', 'order_type', 'is_paid', 'restaurant', 'branch']
+    search_fields = ['customer_name', 'customer_phone', 'id']
+    inlines = [OrderItemInline]
+        
     
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -17,9 +33,6 @@ class CategoryAdmin(admin.ModelAdmin):
     def prod_cnt(self, obj):
         html = "<a href = ''>"
         return obj.foods.all().count()
-    
-    
-    
     
     
 @admin.register(Menu)
@@ -57,7 +70,6 @@ class MenuAdmin(admin.ModelAdmin):
         
         return format_html(html, info, obj.id)
        
-    
 
 
 @admin.register(Branch)
@@ -82,9 +94,6 @@ class BranchAdmin(admin.ModelAdmin):
         return obj.get_workers()
         
 
-
-
-
 @admin.register(Xodim)
 class XodimAdmin(admin.ModelAdmin):
     list_display = ['fio', 'position', 'yosh', 'exp', 'maosh', 'show_info', 'filial']
@@ -96,6 +105,8 @@ class XodimAdmin(admin.ModelAdmin):
         html = '{}<a href="/admin/main/xodim/{}/change/">...</a>'
         return format_html(html,  info, obj.id,)
     
+
+
 
 # @admin.register(Product)
 # class ProductAdmin(admin.ModelAdmin):
@@ -118,12 +129,7 @@ class XodimAdmin(admin.ModelAdmin):
 #     def show_info(self, obj):
 #         info = ' '.join(obj.description.split()[:5])
 #         html = "{} <a href = '/admin/main/product/{}/change/'>...</a>"
-#         return format_html(html, info, obj.id)
-    
-
-    
-    
-    
+#         return format_html(html, info, obj.id)    
     
     
 # Register your models here.
