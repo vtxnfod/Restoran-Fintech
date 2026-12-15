@@ -134,7 +134,8 @@ class Xodim(models.Model):
         ('manajer', 'Bosh Menedjer'),
         ('barmen', 'Katta Barmen'),
         ('oficiant', 'Oficiant'),
-        ('Farrosh', 'Tozalik xodimi')
+        ('farrosh', 'Tozalik xodimi'),
+        ('courier','Kuryer'),
     ])
     info = models.TextField()
     exp = models.PositiveSmallIntegerField(default=3, verbose_name='Tajribasi(yillarda)')
