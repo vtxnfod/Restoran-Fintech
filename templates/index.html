@@ -4,125 +4,166 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gourmet Oasis - Filiallar, Menyu va Jamoa</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body class="bg-amber-50 text-gray-800 font-sans">
+<body class="bg-[#faf9f7] text-gray-800 antialiased">
 
-    <!-- 1. NAVIGATSIYA PANELI -->
-   {% include 'partials/navbar.html' %}
+    {% include 'partials/navbar.html' %}
 
-    <!-- 2. HERO QISMI -->
-    <section class="relative bg-gray-900 text-white min-h-[70vh] flex items-center">
-        <div class="absolute inset-0 z-0 opacity-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center md:text-left">
-            <div class="md:w-2/3 space-y-6">
-                <span class="text-amber-400 font-semibold tracking-widest uppercase text-sm">Xush kelibsiz</span>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-                    Premium Ta'mlar Jamlangan <br><span class="text-amber-500">Maskan</span>
+    <!-- HERO -->
+    <section class="relative min-h-[75vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Restaurant" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20">
+            <div class="max-w-2xl">
+                <span class="inline-block text-amber-400 text-xs font-semibold tracking-[0.2em] uppercase mb-4">
+                    Xush kelibsiz
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                    Premium Ta’mlar Jamlangan <br>
+                    <span class="text-amber-400">Maskan</span>
                 </h1>
-                <p class="text-lg text-gray-300 max-w-xl">
-                    Endi biz sizga har qachongidan ham yaqinroqiz. Shahrimizning bir nechta nuqtalarida sizga xizmat ko'rsatishdan mamnunmiz.
+                <p class="text-lg text-gray-300 max-w-lg mb-8 leading-relaxed">
+                    Endi biz sizga har qachongidan ham yaqinroqiz. Shahrimizning bir nechta nuqtalarida sizga xizmat ko‘rsatishdan mamnunmiz.
                 </p>
-                <div class="pt-4 flex flex-wrap gap-4 justify-center md:justify-start">
-                    <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition duration-300">Menyuni ko'rish</a>
-                    <a href="#branches" class="border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold px-8 py-3.5 rounded-full transition duration-300">Filiallarimiz</a>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-8 py-3.5 rounded-full shadow-lg transition">
+                        Menyuni ko‘rish
+                    </a>
+                    <a href="#branches" class="border-2 border-white/80 hover:bg-white hover:text-gray-900 text-white font-semibold px-8 py-3.5 rounded-full transition">
+                        Filiallarimiz
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. MENYU VA KATEGORIYALAR -->
-    <section id="menu" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-amber-600 font-semibold tracking-wider uppercase text-sm">Lazzatli Tanlov</span>
-            <h2 class="text-3xl font-bold text-gray-950 sm:text-4xl mt-2 mb-8">Bizning Boy Menyuyimiz</h2>
+    <!-- MENU -->
+    <section id="menu" class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
+                Lazzatli Tanlov
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-10">
+                Bizning Boy Menyuyimiz
+            </h2>
 
-            <!-- Kategoriya tugmalari -->
-            <div class="flex flex-wrap justify-center gap-3 mb-12">
-                <button onclick="filterMenu('all')" class="cat-btn bg-amber-600 text-white px-6 py-2.5 rounded-full font-medium transition shadow-md">Barchasi</button>
+            <!-- Categories -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+                <button onclick="filterMenu('all')" class="cat-btn bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-sm">
+                    Barchasi
+                </button>
                 {% for i in categories %}
-                    <button onclick="filterMenu('meals')" class="cat-btn bg-amber-50 hover:bg-amber-100 text-amber-800 px-6 py-2.5 rounded-full font-medium transition">{{i.name}}</button>
-                {% endfor %} 
-            </div>
-
-
-            <!-- Taomlar ro'yxati -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
-                <!-- Taom 1 - Asosiy taom -->
-
-                {% for ovqat in ovqatlar%}
-                <div class="menu-item meals bg-amber-50/40 rounded-2xl overflow-hidden border border-amber-100/70 shadow-sm hover:shadow-md transition">
-                    <img class="h-48 w-full object-cover" src="{{ ovqat.image.url }}" alt="Steyk">
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-center"><h3 class="text-lg font-bold text-gray-900">{{ ovqat.name }}</h3><span class="text-amber-600 font-bold">{{ ovqat.price }}</span></div>
-                        <p class="text-sm text-gray-600">{{ ovqat.info }}</p>
-                    </div>
-                </div>
+                    <button onclick="filterMenu('meals')" class="cat-btn bg-gray-50 hover:bg-amber-50 text-gray-700 hover:text-amber-700 border border-gray-200 px-5 py-2 rounded-full text-sm font-medium transition">
+                        {{ i.name }}
+                    </button>
                 {% endfor %}
             </div>
-        </div>
-    </section>
 
-    <!-- 4. XODIMLAR (BIZNING JAMOA) -->
-    <section id="team" class="py-20 bg-amber-50/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-amber-600 font-semibold tracking-wider uppercase text-sm">Oshpazlik San'atkorlari</span>
-            <h2 class="text-3xl font-bold text-gray-950 sm:text-4xl mt-2 mb-12">Mohir Xodimlarimiz</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                {% for i in xodimlar %}
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center space-y-4">
-                        <img class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-amber-500/20" src="{{ i.image.url }}" alt="Chef">
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900">{{ i.fio }}</h3>
-                            <p class="text-xs text-amber-600 font-medium uppercase">{{ i.position }}</p>
+            <!-- Foods -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {% for ovqat in ovqatlar %}
+                <div class="menu-item meals group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-amber-100 transition duration-300">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="{{ ovqat.image.url }}" alt="{{ ovqat.name }}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start gap-3 mb-2">
+                            <h3 class="text-lg font-bold text-gray-900">{{ ovqat.name }}</h3>
+                            <span class="text-amber-600 font-bold whitespace-nowrap">{{ ovqat.price }}</span>
                         </div>
-                        <p class="text-xs text-gray-600">{{ i.show_info }}</p>
+                        <p class="text-sm text-gray-500 line-clamp-2">{{ ovqat.info }}</p>
                     </div>
+                </div>
                 {% endfor %}
             </div>
         </div>
     </section>
 
-    <!-- 5. RESTORAN FILIALLARI -->
-    <section id="branches" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-amber-600 font-semibold tracking-wider uppercase text-sm">Bizning Manzillar</span>
-            <h2 class="text-3xl font-bold text-gray-950 sm:text-4xl mt-2 mb-12">Bizning Filiallarimiz</h2>
+    <!-- TEAM -->
+    <section id="team" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
+                Oshpazlik San’atkorlari
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-12">
+                Mohir Xodimlarimiz
+            </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-                <!-- Filial 1 -->
-                 {% for i in branches %}
-                <div class="bg-amber-50/30 border border-amber-100 rounded-2xl p-6 space-y-4 hover:border-amber-500 transition shadow-sm">
-                    <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md">
-                        <i class="fa-solid fa-hotel"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900">{{ i.name }}</h3>
-                    <p class="text-sm text-gray-600"><i class="fa-solid fa-location-dot text-amber-500 mr-2"></i>{{ i.address }}</p>
-                    <p class="text-sm text-gray-600"><i class="fa-solid fa-phone text-amber-500 mr-2"></i>{{ i.get_phone }}</p>
-                    <div class="pt-2">
-                        {% if i.is_24_7 %}
-                            <span class="px-3 py-1 bg-amber-500 text-white text-xs font-semibold rounded-full"><i class="fa-solid fa-moon mr-1"></i> Tun-u kun (24/7)</span>
-                        {% else %}
-                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Ochiq {{ i.get_time }}</span>
-                        {% endif %}
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for i in xodimlar %}
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-lg hover:border-amber-100 transition duration-300">
+                    <img src="{{ i.image.url }}" alt="{{ i.fio }}" 
+                         class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-amber-100 mb-4">
+                    <h3 class="text-lg font-bold text-gray-900">{{ i.fio }}</h3>
+                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-wider mt-1 mb-3">{{ i.position }}</p>
+                    <p class="text-sm text-gray-500">{{ i.show_info }}</p>
                 </div>
                 {% endfor %}
-            </div> 
+            </div>
         </div>
     </section>
 
-    <!-- 6. FOOTER -->
-    <footer id="contact" class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 text-sm">
-            <p class="text-white font-bold tracking-widest text-lg">GOURMET OASIS</p>
-            <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+    <!-- BRANCHES -->
+    <section id="branches" class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
+                Bizning Manzillar
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-12">
+                Bizning Filiallarimiz
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                {% for i in branches %}
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:border-amber-100 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">{{ i.name }}</h3>
+                    <div class="space-y-2.5 text-sm text-gray-600 mb-5">
+                        <p class="flex items-start gap-2">
+                            <i class="fa-solid fa-map-marker-alt text-amber-500 mt-0.5"></i>
+                            {{ i.address }}
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-amber-500"></i>
+                            {{ i.get_phone }}
+                        </p>
+                    </div>
+                    {% if i.is_24_7 %}
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500 text-white text-xs font-semibold rounded-full">
+                            <i class="fa-solid fa-moon text-[10px]"></i> 24/7
+                        </span>
+                    {% else %}
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">
+                            Ochiq {{ i.get_time }}
+                        </span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-100 bg-white py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-lg font-bold tracking-widest text-gray-900 mb-1">GOURMET OASIS</p>
+            <p class="text-sm text-gray-500">© 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
         </div>
     </footer>
-
 
 </body>
 </html>

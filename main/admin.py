@@ -74,8 +74,8 @@ class MenuAdmin(admin.ModelAdmin):
 
 @admin.register(Branch)
 class BranchAdmin(admin.ModelAdmin):
-    list_display = ['name', 'address', 'show_phone', 'show_time', 'show_amount_workers', 'is_24_7']
-    list_display_links = ['address', 'name']
+    list_display = ["id",'name', 'address', 'show_phone', 'show_time', 'show_amount_workers', 'is_24_7']
+    list_display_links = ["id",'address', 'name']
     
     @admin.display(description='Ish vaqti')
     def show_time(self, obj):
