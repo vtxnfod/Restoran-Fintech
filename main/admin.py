@@ -17,7 +17,7 @@ class RestaurantAdmin(admin.ModelAdmin):
     
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ['id', 'restaurant', 'branch', 'customer_name', 'order_type', 'status', 'total_price', 'is_paid', 'created_at']
+    list_display = ['id', 'restaurant__name', 'branch', 'customer_name', 'order_type', 'status', 'total_price', 'is_paid', 'created_at']
     list_display_links = ['id', 'customer_name']
     list_filter = ['status', 'order_type', 'is_paid', 'restaurant', 'branch']
     search_fields = ['customer_name', 'customer_phone', 'id']

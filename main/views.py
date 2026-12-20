@@ -4,6 +4,13 @@ from .utils import send_receipt_tg
 import requests
 
 
+def get_session_key(request):
+    session_key = request.session.session_key
+    if not session_key:
+        request.session.create()
+        session_key = request.session.session_key
+    return session_key
+
 
 
 def navbar(index=0):
@@ -48,7 +55,7 @@ def navbar(index=0):
 
 
 def index(request):
-    maxsulotlar=Savat.objects.all().order_by('-id')
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')
     categories = Category.objects.filter(is_menu =True)
     ovqatlar = Menu.objects.filter(is_active = True)
     xodimlar = Xodim.objects.all()
@@ -68,7 +75,7 @@ def index(request):
 
 
 def menu(request):
-    maxsulotlar=Savat.objects.all().order_by('-id')
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')
     categories = Category.objects.all()
     
     ctx = {
@@ -82,8 +89,7 @@ def menu(request):
 
 def branch(request):
     filiallar = Branch.objects.all()
-    maxsulotlar=Savat.objects.all().order_by('-id')
-    
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')   
     ctx = {
         'links':navbar(index=4),
         'filiallar':filiallar,
@@ -94,7 +100,7 @@ def branch(request):
 
 
 def about(request):
-    maxsulotlar=Savat.objects.all().order_by('-id')
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')   
     ctx={
         'links':navbar(index=1),
         'savat_count':maxsulotlar.count()
@@ -105,8 +111,7 @@ def about(request):
 
 def xodimlar(request):
     xodimlar=Xodim.objects.all()
-    maxsulotlar=Savat.objects.all().order_by('-id')
-    
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')   
     ctx={
         'links':navbar(index=3),
         'xodimlar':xodimlar,
@@ -118,7 +123,7 @@ def xodimlar(request):
 
 def contact(request):
     contactlar = Branch.objects.all()
-    maxsulotlar=Savat.objects.all().order_by('-id')
+    maxsulotlar=Savat.objects.filter(session_key=get_session_key(request)).order_by('-id')   
     ctx={
         'contactlar':contactlar,
         'links':navbar(index=5), 
@@ -128,23 +133,35 @@ def contact(request):
 
 
 def savat(request):
-    maxsulotlar=Savat.objects.all().order_by('-id')
-    abs_total = sum([x.total_price for x in maxsulotlar])
-    ctx={
-        'maxsulotlar':maxsulotlar,
-        "savat_count":maxsulotlar.count(),
-        'absolute_total_price':f'{abs_total:,}',
-        'with_dostavka':f'{(abs_total+10000):,}'
+    session_key = get_session_key(request)
+    maxsulotlar = Savat.objects.filter(session_key=session_key).order_by('-id')
+    abs_total = sum(x.ovqat.get_raw_price() * x.quantity for x in maxsulotlar)
+
+
+    ctx = {
+        'maxsulotlar': maxsulotlar,
+        'savat_count': maxsulotlar.count(),
+        'absolute_total_price': f'{abs_total:,}',
+        'with_dostavka': f'{(abs_total + 10000):,}',
     }
     return render(request, 'savat.html', ctx)
 
 
+
 def add_savat(request, ovqat_id):
     ovqat = Menu.objects.filter(id = ovqat_id).first()
+    
     if not ovqat:
         return redirect('menu')
     
-    savat, created = Savat.objects.get_or_create(ovqat=ovqat)
+    session_key = get_session_key(request)
+
+        
+    savat, created = Savat.objects.get_or_create(
+        session_key=session_key,
+        ovqat=ovqat,
+    )
+        
     if not created:
         savat.quantity+=1
         savat.save()
@@ -154,24 +171,28 @@ def add_savat(request, ovqat_id):
 
 
 def remove_savat(request, savat_id, one_delete=0):
-    savat = Savat.objects.filter(id=savat_id).first()
-    if not savat:
+    session_key = get_session_key(request)
+    item = Savat.objects.filter(id=savat_id, session_key=session_key).first()
+    if not item:
         return redirect('savat')
-    
+
     if one_delete:
-        savat.delete()
+        item.delete()
     else:
-        savat.quantity -= 1
-        if savat.quantity <= 0:
-            savat.delete()
-        else:    
-            savat.save()
+        item.quantity -= 1
+        if item.quantity <= 0:
+            item.delete()
+        else:
+            item.save()
     return redirect('savat')
+
         
 
 def clear_savat(request):
+    session_key = request.session.session_key
+    
     try:
-        Savat.objects.all().delete()
+        Savat.objects.filter(session_key=get_session_key(request)).delete()
     except:
         ...
     return redirect('savat')
@@ -185,7 +206,7 @@ def order(request):
     if request.method == "POST":
 
         # savat = Savat.objects.filter(user=request.user)
-        savat = Savat.objects.all()
+        savat = Savat.objects.filter(session_key=get_session_key(request))
 
         ism = request.POST.get("ism")
         phone = request.POST.get("phone")

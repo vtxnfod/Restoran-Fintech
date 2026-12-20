@@ -10,10 +10,11 @@ class OrderCreateSerializer(serializers.Serializer):
     order_type = serializers.ChoiceField(choices=['delivery', 'pickup', 'dine_in'])
     
 class OrderItemSerializer(serializers.ModelSerializer):
-    item_name = serializers.CharField(source='menu_item.name', read_only=True)
+    # item_name = serializers.CharField(source='menu_item.name', read_only=True)
+    item_name = serializers.CharField(source='ovqat.name', read_only=True)
     class Meta:
         model = OrderItem
-        fields = ['id', 'menu_item', 'quantity', 'unit_price']
+        fields = ['id', 'item_name', 'menu_item', 'quantity', 'unit_price']
         
 
 class OrderSerializer(serializers.ModelSerializer):

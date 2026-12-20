@@ -6,6 +6,7 @@ from rest_framework.status import HTTP_201_CREATED, HTTP_404_NOT_FOUND, HTTP_400
 from main.models import Branch, Order, Xodim
 from rest_framework.permissions import IsAuthenticated
 from main.services import assign_order_to_courier
+from main.views import get_session_key
 class CreateOrderAPIView( APIView):
     
     def post(self,request):
@@ -18,10 +19,7 @@ class CreateOrderAPIView( APIView):
         except Branch.DoesNotExist:    
             return Response({'error':"Branch not found"}, status=HTTP_404_NOT_FOUND)
         
-        session_key = request.session.session_key
-        if not session_key:
-            request.session.create()
-            session_key = request.session.session_key
+        session_key = get_session_key(request)
 
         try: 
             order = create_order_from_cart(

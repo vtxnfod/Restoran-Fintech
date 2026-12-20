@@ -193,10 +193,18 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
+    
+    
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     menu_item = models.ForeignKey(Menu, on_delete=models.PROTECT)
     quantity = models.PositiveSmallIntegerField(default=1)
     unit_price = models.PositiveBigIntegerField()
     
+    def __str__(self):
+        return f'{self.name}'
+         
+    class Meta:
+        verbose_name = 'Order'
+        verbose_name_plural = 'Orders'
     
