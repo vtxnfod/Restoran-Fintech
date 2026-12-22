@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from rest_framework.serializers import Serializer
-from main.models import OrderItem, Order
+from main.models import OrderItem, Order, Reservation
 
 
 class OrderCreateSerializer(serializers.Serializer):
@@ -22,4 +22,10 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta: 
         model = Order
         fields = ['id', 'restaurant', 'branch', 'customer_name', 'customer_phone', 'order_type', 'status', 'courier', 'total_price', 'items', 'created_at']
-    
+        
+        
+
+class ReserveSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Reservation
+        fields = "__all__"

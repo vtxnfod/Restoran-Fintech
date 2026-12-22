@@ -1,13 +1,15 @@
-from main.api.serializers import OrderCreateSerializer, OrderItemSerializer, OrderSerializer
+from main.api.serializers import OrderCreateSerializer, OrderItemSerializer, OrderSerializer, ReserveSerializer
 from rest_framework.response import Response
 from main.services import create_order_from_cart
 from rest_framework.views import APIView
 from rest_framework.status import HTTP_201_CREATED, HTTP_404_NOT_FOUND, HTTP_400_BAD_REQUEST, HTTP_200_OK
-from main.models import Branch, Order, Xodim
-from rest_framework.permissions import IsAuthenticated
+from main.models import Branch, Order, Xodim, Reservation
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from main.services import assign_order_to_courier
 from main.views import get_session_key
+from rest_framework.generics import CreateAPIView
 class CreateOrderAPIView( APIView):
+    permission_classes = [IsAuthenticated]
     
     def post(self,request):
         serializer = OrderCreateSerializer(data=request.data)
@@ -54,3 +56,7 @@ class TakeOrderAPIView(APIView):
         
 
 
+class CreateReservationAPIView(CreateAPIView):
+    permission_classes = [AllowAny]
+    serializer_class = ReserveSerializer
+    queryset = Reservation.objects.all()

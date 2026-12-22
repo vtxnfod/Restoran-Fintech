@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Category, Menu, Branch, Xodim, Savat, Order, OrderItem,Restaurant
+from .models import Category, Menu, Branch, Xodim, Savat, Order, Reservation, OrderItem,Restaurant
 admin.site.register(Savat)
 class OrderItemInline(admin.TabularInline):
     model=OrderItem
@@ -105,6 +105,34 @@ class XodimAdmin(admin.ModelAdmin):
         html = '{}<a href="/admin/main/xodim/{}/change/">...</a>'
         return format_html(html,  info, obj.id,)
     
+
+
+
+@admin.register(Reservation)
+class ReservationAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'customer_name',
+        'formatted_phone',
+        'branch',
+        'ppl_amount',
+        'formatted_time',
+        'status',
+    )
+    list_editable = ('status',)
+    list_filter = ('status', 'branch', 'reserve_date')
+    search_fields = ('customer_name', 'customer_phone', 'comment')
+    ordering = ('-reserve_date', '-reserve_time')
+    readonly_fields = ('created_at',)
+
+    @admin.display(description='Phone')
+    def formatted_phone(self, obj):
+        return obj.get_phone()
+
+    @admin.display(description='Date & Time')
+    def formatted_time(self, obj):
+        return obj.get_time()
+
 
 
 

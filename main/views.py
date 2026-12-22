@@ -136,6 +136,7 @@ def savat(request):
     session_key = get_session_key(request)
     maxsulotlar = Savat.objects.filter(session_key=session_key).order_by('-id')
     abs_total = sum(x.ovqat.get_raw_price() * x.quantity for x in maxsulotlar)
+    branches = Branch.objects.all()
 
 
     ctx = {
@@ -143,6 +144,7 @@ def savat(request):
         'savat_count': maxsulotlar.count(),
         'absolute_total_price': f'{abs_total:,}',
         'with_dostavka': f'{(abs_total + 10000):,}',
+        'branches':branches
     }
     return render(request, 'savat.html', ctx)
 
