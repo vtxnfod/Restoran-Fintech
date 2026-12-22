@@ -1,21 +1,8 @@
-<!DOCTYPE html>
-<html lang="uz" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gourmet Oasis - Filiallar, Menyu va Jamoa</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-    </style>
-</head>
-<body class="bg-[#faf9f7] text-gray-800 antialiased">
+{% extends 'base.html' %}
 
-    {% include 'partials/navbar.html' %}
+{% block title %}Gourmet Oasis - Filiallar, Menyu va Jamoa{% endblock %}
 
-    <!-- HERO -->
+{% block content %}
     <section class="relative min-h-[75vh] flex items-center overflow-hidden">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
@@ -48,7 +35,6 @@
         </div>
     </section>
 
-    <!-- MENU -->
     <section id="menu" class="py-16 md:py-24 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
@@ -58,7 +44,6 @@
                 Bizning Boy Menyuyimiz
             </h2>
 
-            <!-- Categories -->
             <div class="flex flex-wrap justify-center gap-2.5 mb-12">
                 <button onclick="filterMenu('all')" class="cat-btn bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-sm">
                     Barchasi
@@ -70,7 +55,6 @@
                 {% endfor %}
             </div>
 
-            <!-- Foods -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {% for ovqat in ovqatlar %}
                 <div class="menu-item meals group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-amber-100 transition duration-300">
@@ -91,7 +75,6 @@
         </div>
     </section>
 
-    <!-- TEAM -->
     <section id="team" class="py-16 md:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
@@ -115,7 +98,6 @@
         </div>
     </section>
 
-    <!-- BRANCHES -->
     <section id="branches" class="py-16 md:py-24 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
@@ -156,14 +138,4 @@
             </div>
         </div>
     </section>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-gray-100 bg-white py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <p class="text-lg font-bold tracking-widest text-gray-900 mb-1">GOURMET OASIS</p>
-            <p class="text-sm text-gray-500">© 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

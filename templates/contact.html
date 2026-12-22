@@ -1,38 +1,8 @@
-<!DOCTYPE html>
-<html lang="uz" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aloqa va Band qilish - Gourmet Oasis</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            700: '#b45309',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-    </style>
-</head>
-<body class="bg-[#faf9f7] text-gray-800 antialiased">
+{% extends 'base.html' %}
 
-    {% include 'partials/navbar.html' %}
+{% block title %}Aloqa va Band qilish - Gourmet Oasis{% endblock %}
 
-    <!-- HERO -->
+{% block content %}
     <section class="relative h-[340px] md:h-[400px] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80" 
@@ -54,19 +24,16 @@
         </div>
     </section>
 
-    <!-- FORM + CONTACTS -->
     <section class="py-16 md:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
                 
-                <!-- Form -->
                 <div class="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm">
                     <div class="mb-6">
                         <h2 class="text-2xl font-bold text-gray-900">Stol Band Qilish</h2>
                         <p class="text-sm text-gray-500 mt-1">Ma’lumotlarni kiriting va mutaxassisimiz siz bilan bog‘lanadi.</p>
                     </div>
 
-                    <!-- Уведомления (успех / ошибка) -->
                     <div id="form-alert" class="hidden mb-5 rounded-xl px-4 py-3 text-sm font-medium" role="alert"></div>
 
                     <form id="reservation-form" class="space-y-5">
@@ -128,14 +95,12 @@
                     </form>
                 </div>
 
-                <!-- Contacts + Map -->
                 <div class="flex flex-col gap-8">
                     
                     <div>
                         <h2 class="text-2xl font-bold text-gray-900 mb-6">Biz bilan bog‘laning</h2>
                         
                         <div class="space-y-5">
-                            <!-- Phone -->
                             <div class="flex items-start gap-4">
                                 <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
                                     <i class="fa-solid fa-phone"></i>
@@ -146,7 +111,6 @@
                                 </div>
                             </div>
 
-                            <!-- Email -->
                             <div class="flex items-start gap-4">
                                 <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
                                     <i class="fa-solid fa-envelope"></i>
@@ -157,7 +121,6 @@
                                 </div>
                             </div>
 
-                            <!-- Socials -->
                             <div class="flex items-start gap-4">
                                 <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
                                     <i class="fa-solid fa-share-nodes"></i>
@@ -180,7 +143,6 @@
                         </div>
                     </div>
 
-                    <!-- Map -->
                     <div class="rounded-2xl overflow-hidden border border-gray-100 h-64 md:h-72 shadow-sm flex-grow">
                         <iframe class="w-full h-full" 
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d191885.50264177218!2d69.1392825!3d41.2825125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e95f%3A0x4a019e0996841443!2sTashkent%2C%20Uzbekistan!5e0!2m3!1sev!2s!4v1680000000000!5m2!1sev!2s" 
@@ -191,140 +153,130 @@
             </div>
         </div>
     </section>
+{% endblock %}
 
-    <!-- FOOTER -->
-    <footer class="border-t border-gray-100 bg-white py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <p class="text-lg font-bold tracking-widest text-gray-900 mb-1">GOURMET OASIS</p>
-            <p class="text-sm text-gray-500">© 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
-        </div>
-    </footer>
+{% block extra_js %}
+<script>
+    (function () {
+        const form = document.getElementById('reservation-form');
+        const alertBox = document.getElementById('form-alert');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const btnSpinner = document.getElementById('btn-spinner');
 
-    <script>
-        (function () {
-            const form = document.getElementById('reservation-form');
-            const alertBox = document.getElementById('form-alert');
-            const submitBtn = document.getElementById('submit-btn');
-            const btnText = document.getElementById('btn-text');
-            const btnIcon = document.getElementById('btn-icon');
-            const btnSpinner = document.getElementById('btn-spinner');
-
-            function getCookie(name) {
-                let cookieValue = null;
-                if (document.cookie && document.cookie !== '') {
-                    const cookies = document.cookie.split(';');
-                    for (let i = 0; i < cookies.length; i++) {
-                        const cookie = cookies[i].trim();
-                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                            break;
-                        }
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
                     }
                 }
-                return cookieValue;
             }
+            return cookieValue;
+        }
 
-            function showAlert(type, message) {
-                alertBox.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200',
-                    'bg-red-50', 'text-red-800', 'border-red-200');
-                if (type === 'success') {
-                    alertBox.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
-                } else {
-                    alertBox.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
-                }
-                alertBox.textContent = message;
-                alertBox.classList.remove('hidden');
-                alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        function showAlert(type, message) {
+            alertBox.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200',
+                'bg-red-50', 'text-red-800', 'border-red-200');
+            if (type === 'success') {
+                alertBox.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+            } else {
+                alertBox.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
             }
+            alertBox.textContent = message;
+            alertBox.classList.remove('hidden');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
-            function hideAlert() {
-                alertBox.classList.add('hidden');
-                alertBox.textContent = '';
+        function hideAlert() {
+            alertBox.classList.add('hidden');
+            alertBox.textContent = '';
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnText.textContent = 'Yuborilmoqda...';
+                btnIcon.classList.add('hidden');
+                btnSpinner.classList.remove('hidden');
+            } else {
+                btnText.textContent = 'Yuborish';
+                btnIcon.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
             }
+        }
 
-            function setLoading(isLoading) {
-                submitBtn.disabled = isLoading;
-                if (isLoading) {
-                    btnText.textContent = 'Yuborilmoqda...';
-                    btnIcon.classList.add('hidden');
-                    btnSpinner.classList.remove('hidden');
-                } else {
-                    btnText.textContent = 'Yuborish';
-                    btnIcon.classList.remove('hidden');
-                    btnSpinner.classList.add('hidden');
-                }
-            }
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideAlert();
 
-            form.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                hideAlert();
+            const csrftoken = getCookie('csrftoken');
+            const hiddenTokenInput = form.querySelector('input[name="csrfmiddlewaretoken"]');
+            const csrfHeaderValue = csrftoken || (hiddenTokenInput ? hiddenTokenInput.value : '');
 
-                const csrftoken = getCookie('csrftoken');
-                const hiddenTokenInput = form.querySelector('input[name="csrfmiddlewaretoken"]');
-                const csrfHeaderValue = csrftoken || (hiddenTokenInput ? hiddenTokenInput.value : '');
+            const payload = {
+                branch: parseInt(document.getElementById('branch').value, 10),
+                customer_name: document.getElementById('customer_name').value.trim(),
+                customer_phone: document.getElementById('customer_phone').value.trim(),
+                ppl_amount: parseInt(document.getElementById('ppl_amount').value, 10),
+                reserve_date: document.getElementById('reserve_date').value,
+                reserve_time: document.getElementById('reserve_time').value,
+                comment: document.getElementById('comment').value.trim() || null
+            };
 
-                const payload = {
-                    branch: parseInt(document.getElementById('branch').value, 10),
-                    customer_name: document.getElementById('customer_name').value.trim(),
-                    customer_phone: document.getElementById('customer_phone').value.trim(),
-                    ppl_amount: parseInt(document.getElementById('ppl_amount').value, 10),
-                    reserve_date: document.getElementById('reserve_date').value,
-                    reserve_time: document.getElementById('reserve_time').value,
-                    comment: document.getElementById('comment').value.trim() || null
+            setLoading(true);
+
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
                 };
+                if (csrfHeaderValue) {
+                    headers['X-CSRFToken'] = csrfHeaderValue;
+                }
 
-                setLoading(true);
+                const response = await fetch('/api/reservations/create/', {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(payload)
+                });
 
+                let data = null;
                 try {
-                    const headers = {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    };
-                    if (csrfHeaderValue) {
-                        headers['X-CSRFToken'] = csrfHeaderValue;
-                    }
+                    data = await response.json();
+                } catch (_) {
+                    data = null;
+                }
 
-                    const response = await fetch('/api/reservations/create/', {
-                        method: 'POST',
-                        headers: headers,
-                        body: JSON.stringify(payload)
-                    });
-
-                    let data = null;
-                    try {
-                        data = await response.json();
-                    } catch (_) {
-                        data = null;
-                    }
-
-                    if (response.status === 201 || response.ok) {
-                        showAlert('success', 'Buyurtmangiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.');
-                        form.reset();
-                    } else {
-                        let msg = 'Xatolik yuz berdi. Iltimos, ma’lumotlarni tekshirib qayta urinib ko‘ring.';
-                        if (data) {
-                            if (typeof data === 'object') {
-                                const parts = [];
-                                for (const [key, val] of Object.entries(data)) {
-                                    if (Array.isArray(val)) {
-                                        parts.push(`${key}: ${val.join(', ')}`);
-                                    } else if (typeof val === 'string') {
-                                        parts.push(val);
-                                    }
-                                }
-                                if (parts.length) msg = parts.join(' | ');
+                if (response.status === 201 || response.ok) {
+                    showAlert('success', 'Buyurtmangiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.');
+                    form.reset();
+                } else {
+                    let msg = 'Xatolik yuz berdi. Iltimos, ma’lumotlarni tekshirib qayta urinib ko‘ring.';
+                    if (data && typeof data === 'object') {
+                        const parts = [];
+                        for (const [key, val] of Object.entries(data)) {
+                            if (Array.isArray(val)) {
+                                parts.push(`${key}: ${val.join(', ')}`);
+                            } else if (typeof val === 'string') {
+                                parts.push(val);
                             }
                         }
-                        showAlert('error', msg);
+                        if (parts.length) msg = parts.join(' | ');
                     }
-                } catch (err) {
-                    showAlert('error', 'Tarmoq xatosi. Internet aloqasini tekshiring va qayta urinib ko‘ring.');
-                } finally {
-                    setLoading(false);
+                    showAlert('error', msg);
                 }
-            });
-        })();
-    </script>
-
-</body>
-</html>
+            } catch (err) {
+                showAlert('error', 'Tarmoq xatosi. Internet aloqasini tekshiring va qayta urinib ko‘ring.');
+            } finally {
+                setLoading(false);
+            }
+        });
+    })();
+</script>
+{% endblock %}
