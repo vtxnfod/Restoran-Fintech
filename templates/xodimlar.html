@@ -1,76 +1,50 @@
 {% extends 'base.html' %}
 
-{% block title %}Xodimlarimiz — Gourmet Oasis{% endblock %}
+{% block title %}Xodimlarimiz — AURELIA{% endblock %}
 
 {% block content %}
-    <!-- HERO -->
     <section class="relative h-[420px] md:h-[480px] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1920&q=80"
-                 alt="Kitchen"
-                 class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-b from-ink-950/80 via-ink-950/55 to-ink-950"></div>
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1920&q=80" alt="Kitchen" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-[#101010]"></div>
         </div>
-
         <div class="relative z-10 text-center px-4 max-w-2xl mx-auto">
-            <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-5">
-                Oshpazlik san’atkorlari
-            </span>
-            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-cream-100 mb-5">
-                Bizning jamoa
-            </h1>
-            <p class="text-muted text-base md:text-lg leading-relaxed max-w-lg mx-auto">
+            <span class="inline-block text-aurelia-gold text-[11px] font-medium tracking-[0.28em] uppercase mb-5">Oshpazlik san’atkorlari</span>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-aurelia-text mb-5">Bizning jamoa</h1>
+            <p class="text-aurelia-muted text-base md:text-lg leading-relaxed max-w-lg mx-auto">
                 Siz uchun har kuni ajoyib taomlar va yuqori darajadagi xizmat ko‘rsatadigan professional mutaxassislarimiz.
             </p>
         </div>
     </section>
 
-    <!-- TEAM GRID -->
-    <section class="py-24 md:py-32 bg-ink-900">
+    <section class="py-24 md:py-32 bg-aurelia-card">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
-
                 {% for i in xodimlar %}
-                <div class="group bg-ink-800 border border-white/5 overflow-hidden hover:border-gold-500/30 transition-all duration-500">
-
+                <div class="group bg-aurelia-bg border border-aurelia-border overflow-hidden hover:border-aurelia-gold/30 transition-all duration-500">
                     <div class="relative aspect-[4/5] overflow-hidden">
-                        <img src="{{ i.image.url }}"
-                             alt="{{ i.fio }}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent opacity-70 group-hover:opacity-90 transition duration-500"></div>
-
+                        <img src="{{ i.image.url }}" alt="{{ i.fio }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#101010]/90 via-[#101010]/20 to-transparent opacity-70 group-hover:opacity-90 transition duration-500"></div>
                         <div class="absolute bottom-5 left-0 right-0 flex justify-center gap-3 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition duration-500">
-                            <a href="#" class="w-9 h-9 border border-white/20 bg-ink-950/60 backdrop-blur flex items-center justify-center text-cream-100 hover:border-gold-500 hover:text-gold-500 transition">
-                                <i class="fa-brands fa-instagram text-sm"></i>
-                            </a>
-                            <a href="#" class="w-9 h-9 border border-white/20 bg-ink-950/60 backdrop-blur flex items-center justify-center text-cream-100 hover:border-gold-500 hover:text-gold-500 transition">
-                                <i class="fa-brands fa-telegram text-sm"></i>
-                            </a>
-                            <a href="#" class="w-9 h-9 border border-white/20 bg-ink-950/60 backdrop-blur flex items-center justify-center text-cream-100 hover:border-gold-500 hover:text-gold-500 transition">
-                                <i class="fa-brands fa-facebook-f text-sm"></i>
-                            </a>
+                            <a href="#" class="w-9 h-9 border border-white/20 bg-[#101010]/60 backdrop-blur flex items-center justify-center text-aurelia-text hover:border-aurelia-gold hover:text-aurelia-gold transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+                            <a href="#" class="w-9 h-9 border border-white/20 bg-[#101010]/60 backdrop-blur flex items-center justify-center text-aurelia-text hover:border-aurelia-gold hover:text-aurelia-gold transition"><i class="fa-brands fa-telegram text-sm"></i></a>
+                            <a href="#" class="w-9 h-9 border border-white/20 bg-[#101010]/60 backdrop-blur flex items-center justify-center text-aurelia-text hover:border-aurelia-gold hover:text-aurelia-gold transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
                         </div>
                     </div>
-
                     <div class="p-6 text-center">
-                        <h3 class="font-serif text-xl text-cream-100 mb-1">{{ i.fio }}</h3>
-                        <p class="text-[11px] font-medium tracking-[0.2em] uppercase text-gold-500 mb-3">
-                            {{ i.get_position_display }}
-                        </p>
-                        <p class="text-sm text-muted leading-relaxed line-clamp-3">
-                            {{ i.info }}
-                        </p>
+                        <h3 class="font-serif text-xl text-aurelia-text mb-1">{{ i.fio }}</h3>
+                        <p class="text-[11px] font-medium tracking-[0.2em] uppercase text-aurelia-gold mb-3">{{ i.get_position_display }}</p>
+                        <p class="text-sm text-aurelia-muted leading-relaxed line-clamp-3">{{ i.info }}</p>
                     </div>
                 </div>
                 {% empty %}
                 <div class="col-span-full py-24 text-center">
-                    <div class="w-14 h-14 mx-auto mb-5 border border-gold-500/30 flex items-center justify-center">
-                        <i class="fa-solid fa-users text-xl text-gold-500"></i>
+                    <div class="w-14 h-14 mx-auto mb-5 border border-aurelia-gold/30 flex items-center justify-center">
+                        <i class="fa-solid fa-users text-xl text-aurelia-gold"></i>
                     </div>
-                    <p class="text-muted">Hozircha xodimlar ma’lumoti yo‘q</p>
+                    <p class="text-aurelia-muted">Hozircha xodimlar ma’lumoti yo‘q</p>
                 </div>
                 {% endfor %}
-
             </div>
         </div>
     </section>

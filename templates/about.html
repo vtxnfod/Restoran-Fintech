@@ -1,57 +1,58 @@
 {% extends 'base.html' %}
 
-{% block title %}Biz haqimizda — Gourmet Oasis{% endblock %}
+{% block title %}Biz haqimizda — AURELIA{% endblock %}
 
 {% block content %}
     <!-- HERO -->
-    <section class="relative h-[420px] md:h-[500px] flex items-center justify-center overflow-hidden">
+    <section class="relative h-[420px] md:h-[500px] flex items-center justify-center overflow-hidden bg-[#101010]">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80"
-                 alt="About"
-                 class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-b from-ink-950/80 via-ink-950/55 to-ink-950"></div>
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80"
+                 alt="AURELIA restoran muhiti"
+                 class="w-full h-full object-cover object-center opacity-75">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#101010]/85 via-[#101010]/65 to-[#101010]"></div>
+            <div class="absolute inset-0 bg-[#101010]/30"></div>
         </div>
 
         <div class="relative z-10 text-center px-4 max-w-2xl mx-auto">
-            <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-5">
+            <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-5">
                 Bizning tariximiz
             </span>
-            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-cream-100 mb-5">
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-[#F4F0E8] mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
                 Biz haqimizda
             </h1>
-            <p class="text-muted text-base md:text-lg leading-relaxed max-w-lg mx-auto">
+            <p class="text-[#F4F0E8]/85 text-base md:text-lg leading-relaxed max-w-lg mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 Shinam muhit, yuqori sifatli mahsulotlar va haqiqiy oshpazlik mahorati jamlangan maskan.
             </p>
         </div>
     </section>
 
     <!-- STORY -->
-    <section class="py-24 md:py-32 bg-ink-900">
+    <section class="py-24 md:py-32 bg-[#191919]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
                 <div class="relative">
-                    <div class="overflow-hidden border border-white/5">
+                    <div class="overflow-hidden border border-[#34312B]">
                         <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
-                             alt="Gourmet Oasis Interyeri"
-                             class="w-full h-[420px] md:h-[520px] object-cover">
+                             alt="AURELIA Interyeri"
+                             class="w-full h-[420px] md:h-[520px] object-cover transition duration-700 hover:scale-105">
                     </div>
-                    <div class="absolute -bottom-6 -right-4 md:-right-6 bg-ink-950 border border-gold-500/40 px-7 py-6 hidden sm:block">
-                        <p class="font-serif text-4xl text-gold-500 leading-none">10+</p>
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-muted mt-2">Yillik tajriba</p>
+                    <div class="absolute -bottom-6 -right-4 md:-right-6 bg-[#101010] border border-[#C5A46D]/50 px-7 py-6 hidden sm:block">
+                        <p class="font-serif text-4xl text-[#C5A46D] leading-none">10+</p>
+                        <p class="text-[11px] tracking-[0.2em] uppercase text-[#A6A098] mt-2">Yillik tajriba</p>
                     </div>
                 </div>
 
                 <div>
-                    <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+                    <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
                         Lazzat falsafasi
                     </span>
-                    <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl text-cream-100 leading-tight mb-6">
+                    <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl text-[#F4F0E8] leading-tight mb-6">
                         Har bir taomda unutilmas ta’m qadrini yaratamiz
                     </h2>
-                    <div class="space-y-5 text-muted leading-relaxed">
+                    <div class="space-y-5 text-[#A6A098] leading-relaxed">
                         <p>
-                            Gourmet Oasis 2016-yilda kichik, lekin orzulari katta bo‘lgan oilaviy restoran sifatida o‘z faoliyatini boshlagan. Bugungi kunda esa shahrimizning bir nechta nuqtalarida mehmonlarga premium darajadagi taomlarni taqdim etib kelmoqdamiz.
+                            AURELIA 2016-yilda kichik, lekin orzulari katta bo‘lgan oilaviy restoran sifatida o‘z faoliyatini boshlagan. Bugungi kunda esa mehmonlarga premium darajadagi taomlarni va zamonaviy xizmatni taqdim etib kelmoqdamiz.
                         </p>
                         <p>
                             Bizning bosh maqsadimiz — faqatgina qorin toydirish emas, balki har bir tashrif buyuruvchiga estetik va gastronomik zavq bag‘ishlashdir. Barcha masalliqlarimiz har kuni yangi uzilgan holda saralanadi va malakali oshpazlarimiz tomonidan tayyorlanadi.
@@ -63,44 +64,44 @@
     </section>
 
     <!-- ADVANTAGES -->
-    <section class="py-24 md:py-32 bg-ink-950">
+    <section class="py-24 md:py-32 bg-[#101010]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+            <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
                 Nega biz?
             </span>
-            <h2 class="font-serif text-4xl md:text-5xl text-cream-100 mb-6">
+            <h2 class="font-serif text-4xl md:text-5xl text-[#F4F0E8] mb-6">
                 Asosiy ustunliklarimiz
             </h2>
-            <div class="w-16 h-px bg-gold-500/50 mx-auto mb-16"></div>
+            <div class="w-16 h-px bg-[#C5A46D]/60 mx-auto mb-16"></div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-                <div class="border border-white/5 bg-ink-900 p-10 hover:border-gold-500/30 transition duration-500">
-                    <div class="w-12 h-12 border border-gold-500/40 flex items-center justify-center text-gold-500 mx-auto mb-6">
+                <div class="group border border-[#34312B] bg-[#191919] p-10 hover:border-[#C5A46D] hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 border border-[#C5A46D]/40 flex items-center justify-center text-[#C5A46D] mx-auto mb-6 group-hover:bg-[#C5A46D] group-hover:text-[#101010] transition duration-300">
                         <i class="fa-solid fa-leaf text-sm"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-cream-100 mb-3">Yangilik va sifat</h3>
-                    <p class="text-sm text-muted leading-relaxed">
+                    <h3 class="font-serif text-xl text-[#F4F0E8] group-hover:text-[#C5A46D] transition-colors mb-3">Yangilik va sifat</h3>
+                    <p class="text-sm text-[#A6A098] leading-relaxed">
                         Taomlarimiz uchun faqat tabiiy, toza va har kuni yangilangan ingredientlardan foydalanamiz.
                     </p>
                 </div>
 
-                <div class="border border-white/5 bg-ink-900 p-10 hover:border-gold-500/30 transition duration-500">
-                    <div class="w-12 h-12 border border-gold-500/40 flex items-center justify-center text-gold-500 mx-auto mb-6">
+                <div class="group border border-[#34312B] bg-[#191919] p-10 hover:border-[#C5A46D] hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 border border-[#C5A46D]/40 flex items-center justify-center text-[#C5A46D] mx-auto mb-6 group-hover:bg-[#C5A46D] group-hover:text-[#101010] transition duration-300">
                         <i class="fa-solid fa-hat-chef text-sm"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-cream-100 mb-3">Xalqaro oshpazlar</h3>
-                    <p class="text-sm text-muted leading-relaxed">
+                    <h3 class="font-serif text-xl text-[#F4F0E8] group-hover:text-[#C5A46D] transition-colors mb-3">Xalqaro oshpazlar</h3>
+                    <p class="text-sm text-[#A6A098] leading-relaxed">
                         Jamoamizda ko‘p yillik tajribaga ega bo‘lgan mahoratli va xalqaro toifadagi chef-oshpazlar mehnat qiladi.
                     </p>
                 </div>
 
-                <div class="border border-white/5 bg-ink-900 p-10 hover:border-gold-500/30 transition duration-500">
-                    <div class="w-12 h-12 border border-gold-500/40 flex items-center justify-center text-gold-500 mx-auto mb-6">
+                <div class="group border border-[#34312B] bg-[#191919] p-10 hover:border-[#C5A46D] hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 border border-[#C5A46D]/40 flex items-center justify-center text-[#C5A46D] mx-auto mb-6 group-hover:bg-[#C5A46D] group-hover:text-[#101010] transition duration-300">
                         <i class="fa-solid fa-heart text-sm"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-cream-100 mb-3">Yuqori xizmat sifati</h3>
-                    <p class="text-sm text-muted leading-relaxed">
+                    <h3 class="font-serif text-xl text-[#F4F0E8] group-hover:text-[#C5A46D] transition-colors mb-3">Yuqori xizmat sifati</h3>
+                    <p class="text-sm text-[#A6A098] leading-relaxed">
                         Har bir mehmonimizga alohida e’tibor ko‘rsatish va samimiy xizmat ko‘rsatish — bizning doimiy qoidamiz.
                     </p>
                 </div>
@@ -110,24 +111,24 @@
     </section>
 
     <!-- STATS -->
-    <section class="py-20 md:py-24 bg-ink-800 border-y border-white/5">
+    <section class="py-20 md:py-24 bg-[#191919] border-y border-[#34312B]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-10 text-center">
                 <div>
-                    <p class="font-serif text-4xl md:text-5xl text-gold-500">15,000+</p>
-                    <p class="text-[11px] tracking-[0.2em] uppercase text-muted mt-3">Mamnun mijozlar</p>
+                    <p class="font-serif text-4xl md:text-5xl text-[#C5A46D]">15,000+</p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-[#A6A098] mt-3">Mamnun mijozlar</p>
                 </div>
                 <div>
-                    <p class="font-serif text-4xl md:text-5xl text-gold-500">50+</p>
-                    <p class="text-[11px] tracking-[0.2em] uppercase text-muted mt-3">Noyob taomlar</p>
+                    <p class="font-serif text-4xl md:text-5xl text-[#C5A46D]">50+</p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-[#A6A098] mt-3">Noyob taomlar</p>
                 </div>
                 <div>
-                    <p class="font-serif text-4xl md:text-5xl text-gold-500">5</p>
-                    <p class="text-[11px] tracking-[0.2em] uppercase text-muted mt-3">Shahar filiallari</p>
+                    <p class="font-serif text-4xl md:text-5xl text-[#C5A46D]">5</p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-[#A6A098] mt-3">Shahar filiallari</p>
                 </div>
                 <div>
-                    <p class="font-serif text-4xl md:text-5xl text-gold-500">30+</p>
-                    <p class="text-[11px] tracking-[0.2em] uppercase text-muted mt-3">Professional xodimlar</p>
+                    <p class="font-serif text-4xl md:text-5xl text-[#C5A46D]">30+</p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-[#A6A098] mt-3">Professional xodimlar</p>
                 </div>
             </div>
         </div>
