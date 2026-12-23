@@ -23,10 +23,10 @@ class Restaurant(models.Model):
     telegram_chat_id = models.CharField(max_length=120, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __save__(self, *args, **kwargs):
+    def save(self, *args, **kwargs):
         if not self.slug:
             self.slug =  slugify(self.name)
-        return super(Category, self).save(*args, **kwargs)
+        return super(Restaurant, self).save(*args, **kwargs)
 
 class Category(models.Model):
     name = models.CharField(max_length=56)
@@ -176,6 +176,7 @@ class Order(models.Model):
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name='orders')
     customer_name = models.CharField(max_length=120)
     customer_phone = models.CharField(max_length=30)
+    address = models.CharField(max_length=125, blank=True, null=True)
     order_type = models.CharField(max_length=15, choices=[
         ('delivery', 'Yetkazib berish'), 
         ('pickup', 'Olib ketish'), 
@@ -213,7 +214,7 @@ class OrderItem(models.Model):
     unit_price = models.PositiveBigIntegerField()
     
     def __str__(self):
-        return f'{self.name}'
+        return f'{self.menu_item}'
          
     class Meta:
         verbose_name = 'Order'

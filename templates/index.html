@@ -1,33 +1,35 @@
 {% extends 'base.html' %}
 
-{% block title %}Gourmet Oasis - Filiallar, Menyu va Jamoa{% endblock %}
+{% block title %}Gourmet Oasis — Premium Restoran{% endblock %}
 
 {% block content %}
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden">
+    <!-- HERO -->
+    <section class="relative min-h-[85vh] flex items-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
-                 alt="Restaurant" 
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80"
+                 alt="Fine dining"
                  class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/70 to-ink-950/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/30"></div>
         </div>
-        
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20">
-            <div class="max-w-2xl">
-                <span class="inline-block text-amber-400 text-xs font-semibold tracking-[0.2em] uppercase mb-4">
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-24 w-full">
+            <div class="max-w-xl">
+                <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-6">
                     Xush kelibsiz
                 </span>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-5">
-                    Premium Ta’mlar Jamlangan <br>
-                    <span class="text-amber-400">Maskan</span>
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-cream-100 leading-[1.1] mb-6">
+                    Premium ta’mlar<br>
+                    <span class="italic text-gold-400">jamlangan maskan</span>
                 </h1>
-                <p class="text-lg text-gray-300 max-w-lg mb-8 leading-relaxed">
-                    Endi biz sizga har qachongidan ham yaqinroqiz. Shahrimizning bir nechta nuqtalarida sizga xizmat ko‘rsatishdan mamnunmiz.
+                <p class="text-muted text-base md:text-lg leading-relaxed max-w-md mb-10">
+                    Shahrimizning eng nozik gastronomik tajribasi. Har bir taom — san’at asari.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-8 py-3.5 rounded-full shadow-lg transition">
+                    <a href="#menu" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-ink-950 px-8 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase transition duration-300">
                         Menyuni ko‘rish
                     </a>
-                    <a href="#branches" class="border-2 border-white/80 hover:bg-white hover:text-gray-900 text-white font-semibold px-8 py-3.5 rounded-full transition">
+                    <a href="#branches" class="inline-flex items-center gap-2 border border-cream-100/30 hover:border-gold-500 text-cream-100 hover:text-gold-500 px-8 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase transition duration-300">
                         Filiallarimiz
                     </a>
                 </div>
@@ -35,39 +37,43 @@
         </div>
     </section>
 
-    <section id="menu" class="py-16 md:py-24 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
-                Lazzatli Tanlov
-            </span>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-10">
-                Bizning Boy Menyuyimiz
-            </h2>
+    <!-- MENU PREVIEW -->
+    <section id="menu" class="py-24 md:py-32 bg-ink-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+                    Lazzatli tanlov
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl text-cream-100">
+                    Bizning menyu
+                </h2>
+                <div class="w-16 h-px bg-gold-500/50 mx-auto mt-6"></div>
+            </div>
 
-            <div class="flex flex-wrap justify-center gap-2.5 mb-12">
-                <button onclick="filterMenu('all')" class="cat-btn bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-sm">
+            <div class="flex flex-wrap justify-center gap-3 mb-14">
+                <button onclick="filterMenu('all')" class="cat-btn px-5 py-2 text-xs tracking-widest uppercase border border-gold-500/40 text-gold-500 hover:bg-gold-500 hover:text-ink-950 transition">
                     Barchasi
                 </button>
                 {% for i in categories %}
-                    <button onclick="filterMenu('meals')" class="cat-btn bg-gray-50 hover:bg-amber-50 text-gray-700 hover:text-amber-700 border border-gray-200 px-5 py-2 rounded-full text-sm font-medium transition">
+                    <button onclick="filterMenu('meals')" class="cat-btn px-5 py-2 text-xs tracking-widest uppercase border border-white/10 text-muted hover:border-gold-500/50 hover:text-gold-500 transition">
                         {{ i.name }}
                     </button>
                 {% endfor %}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {% for ovqat in ovqatlar %}
-                <div class="menu-item meals group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-amber-100 transition duration-300">
+                <div class="menu-item meals group bg-ink-800 border border-white/5 hover:border-gold-500/30 transition duration-500">
                     <div class="aspect-[4/3] overflow-hidden">
-                        <img src="{{ ovqat.image.url }}" alt="{{ ovqat.name }}" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="{{ ovqat.image.url }}" alt="{{ ovqat.name }}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out">
                     </div>
-                    <div class="p-5">
+                    <div class="p-6">
                         <div class="flex justify-between items-start gap-3 mb-2">
-                            <h3 class="text-lg font-bold text-gray-900">{{ ovqat.name }}</h3>
-                            <span class="text-amber-600 font-bold whitespace-nowrap">{{ ovqat.price }}</span>
+                            <h3 class="font-serif text-xl text-cream-100">{{ ovqat.name }}</h3>
+                            <span class="text-gold-500 text-sm font-medium whitespace-nowrap">{{ ovqat.price }}</span>
                         </div>
-                        <p class="text-sm text-gray-500 line-clamp-2">{{ ovqat.info }}</p>
+                        <p class="text-sm text-muted leading-relaxed line-clamp-2">{{ ovqat.info }}</p>
                     </div>
                 </div>
                 {% endfor %}
@@ -75,61 +81,74 @@
         </div>
     </section>
 
-    <section id="team" class="py-16 md:py-24">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
-                Oshpazlik San’atkorlari
-            </span>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-12">
-                Mohir Xodimlarimiz
-            </h2>
+    <!-- TEAM -->
+    <section id="team" class="py-24 md:py-32 bg-ink-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+                    Oshpazlik san’ati
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl text-cream-100">
+                    Mohir jamoamiz
+                </h2>
+                <div class="w-16 h-px bg-gold-500/50 mx-auto mt-6"></div>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                 {% for i in xodimlar %}
-                <div class="bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-lg hover:border-amber-100 transition duration-300">
-                    <img src="{{ i.image.url }}" alt="{{ i.fio }}" 
-                         class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-amber-100 mb-4">
-                    <h3 class="text-lg font-bold text-gray-900">{{ i.fio }}</h3>
-                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-wider mt-1 mb-3">{{ i.position }}</p>
-                    <p class="text-sm text-gray-500">{{ i.show_info }}</p>
+                <div class="group text-center">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-5 border border-white/5">
+                        <img src="{{ i.image.url }}" alt="{{ i.fio }}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <h3 class="font-serif text-xl text-cream-100 mb-1">{{ i.fio }}</h3>
+                    <p class="text-[11px] text-gold-500 tracking-[0.2em] uppercase mb-2">{{ i.position }}</p>
+                    <p class="text-sm text-muted leading-relaxed">{{ i.show_info }}</p>
                 </div>
                 {% endfor %}
             </div>
         </div>
     </section>
 
-    <section id="branches" class="py-16 md:py-24 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span class="inline-block text-amber-600 text-xs font-semibold tracking-[0.15em] uppercase mb-3">
-                Bizning Manzillar
-            </span>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-12">
-                Bizning Filiallarimiz
-            </h2>
+    <!-- BRANCHES -->
+    <section id="branches" class="py-24 md:py-32 bg-[#191919]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+                    Bizning manzillar
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl text-[#F4F0E8]">
+                    Filiallarimiz
+                </h2>
+                <div class="w-16 h-px bg-[#C5A46D]/60 mx-auto mt-6"></div>
+            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                 {% for i in branches %}
-                <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:border-amber-100 transition duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-location-dot"></i>
+                <div class="group bg-[#101010] border border-[#34312B] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C5A46D] hover:bg-[#141414] hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] cursor-pointer">
+                    <div class="w-10 h-10 border border-[#C5A46D]/40 flex items-center justify-center text-[#C5A46D] mb-6 transition-all duration-300 group-hover:bg-[#C5A46D] group-hover:text-[#101010] group-hover:border-[#C5A46D]">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">{{ i.name }}</h3>
-                    <div class="space-y-2.5 text-sm text-gray-600 mb-5">
-                        <p class="flex items-start gap-2">
-                            <i class="fa-solid fa-map-marker-alt text-amber-500 mt-0.5"></i>
-                            {{ i.address }}
+                    <h3 class="font-serif text-2xl text-[#F4F0E8] mb-5 transition-colors duration-300 group-hover:text-[#C5A46D]">
+                        {{ i.name }}
+                    </h3>
+                    <div class="space-y-3 text-sm text-[#A6A098] mb-6">
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-map-marker-alt text-[#C5A46D]/70 mt-0.5 w-4 transition-colors duration-300 group-hover:text-[#C5A46D]"></i>
+                            <span>{{ i.address }}</span>
                         </p>
-                        <p class="flex items-center gap-2">
-                            <i class="fa-solid fa-phone text-amber-500"></i>
-                            {{ i.get_phone }}
+                        <p class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-[#C5A46D]/70 w-4 transition-colors duration-300 group-hover:text-[#C5A46D]"></i>
+                            <span>{{ i.get_phone }}</span>
                         </p>
                     </div>
                     {% if i.is_24_7 %}
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500 text-white text-xs font-semibold rounded-full">
-                            <i class="fa-solid fa-moon text-[10px]"></i> 24/7
+                        <span class="inline-flex items-center gap-2 text-[11px] tracking-widest uppercase text-[#C5A46D] border border-[#C5A46D]/40 px-3 py-1.5 transition-colors duration-300 group-hover:border-[#C5A46D]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A46D]"></span> 24/7
                         </span>
                     {% else %}
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">
+                        <span class="inline-flex items-center gap-2 text-[11px] tracking-widest uppercase text-[#A6A098] border border-[#34312B] px-3 py-1.5 transition-colors duration-300 group-hover:border-[#C5A46D]/50 group-hover:text-[#F4F0E8]">
                             Ochiq {{ i.get_time }}
                         </span>
                     {% endif %}
@@ -138,4 +157,5 @@
             </div>
         </div>
     </section>
+
 {% endblock %}

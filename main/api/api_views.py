@@ -25,12 +25,14 @@ class CreateOrderAPIView( APIView):
 
         try: 
             order = create_order_from_cart(
-                session_key=session_key, 
-                branch=branch, 
-                customer_name=valid_data['customer_name'], 
-                customer_phone=valid_data['customer_phone'], 
+                session_key=session_key,
+                branch=branch,
+                customer_name=valid_data['customer_name'],
+                customer_phone=valid_data['customer_phone'],
                 order_type=valid_data['order_type'],
+                address=valid_data.get('address'),
             )
+
             return Response(OrderSerializer(order).data, status=HTTP_201_CREATED)
         except ValueError as e:
             return Response({'error':str(e)}, status=HTTP_400_BAD_REQUEST)

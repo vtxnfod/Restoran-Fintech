@@ -1,32 +1,35 @@
 {% extends 'base.html' %}
 
-{% block title %}Bizning Menyu - Gourmet Oasis{% endblock %}
+{% block title %}Bizning Menyu — AURELIA{% endblock %}
 
 {% block content %}
-    <section class="relative h-[280px] md:h-[340px] flex items-center justify-center overflow-hidden">
+    <!-- HERO -->
+    <section class="relative h-[320px] md:h-[380px] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80" 
-                 alt="Menu" 
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80"
+                 alt="Menu"
                  class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#101010]/80 via-[#101010]/55 to-[#101010]"></div>
         </div>
-        
+
         <div class="relative z-10 text-center px-4">
-            <span class="inline-block text-amber-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3 drop-shadow">
-                Eksklyuziv Taomnoma
+            <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-4">
+                Eksklyuziv taomnoma
             </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-                Bizning Menu
+            <h1 class="font-serif text-5xl md:text-6xl text-[#F4F0E8]">
+                Bizning menu
             </h1>
         </div>
     </section>
 
-    <div class="sticky top-16 md:top-20 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
+    <!-- CATEGORIES STICKY -->
+    <div class="sticky top-16 md:top-20 z-40 bg-[#101010]/90 backdrop-blur-md border-b border-[#34312B]">
         <div class="max-w-6xl mx-auto px-4">
-            <div class="flex overflow-x-auto gap-2 py-3.5 no-scrollbar">
+            <div id="category-nav" class="flex overflow-x-auto gap-2 py-4 no-scrollbar">
                 {% for i in categories %}
-                    <a href="#{{ i.slug }}" 
-                       class="flex-shrink-0 px-5 py-2 rounded-full text-sm font-medium border border-gray-200 bg-white text-gray-700 hover:border-brand-500 hover:text-brand-600 hover:bg-brand-50 transition whitespace-nowrap">
+                    <a href="#category-{{ i.slug|default:i.id }}"
+                       data-category-link
+                       class="flex-shrink-0 px-5 py-2 text-xs tracking-widest uppercase border border-[#34312B] text-[#A6A098] hover:border-[#C5A46D] hover:text-[#C5A46D] transition whitespace-nowrap">
                         {{ i.name }}
                     </a>
                 {% endfor %}
@@ -34,61 +37,63 @@
         </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-16">
+    <!-- MENU CONTENT -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 space-y-20 bg-[#101010]">
 
         {% for ctg in categories %}
         {% if ctg.foods.all %}
 
-            <section id="{{ ctg.slug }}" class="scroll-mt-32">
-                
-                <div class="flex items-center gap-3 mb-8">
-                    <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center">
-                        <i class="fa-solid fa-utensils text-brand-600"></i>
+            <section id="category-{{ ctg.slug|default:ctg.id }}" class="scroll-mt-32 transition-colors duration-500">
+
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="w-10 h-10 border border-[#C5A46D]/40 flex items-center justify-center">
+                        <i class="fa-solid fa-utensils text-[#C5A46D] text-sm"></i>
                     </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
+                    <h2 class="font-serif text-3xl md:text-4xl text-[#F4F0E8]">
                         {{ ctg.name }}
                     </h2>
+                    <div class="flex-grow h-px bg-[#34312B] ml-4 hidden sm:block"></div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
 
                     {% for ovqat in ctg.foods.all %}
-                        <div class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-brand-100 transition-all duration-300 flex flex-col">
-                            
-                            <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                                <img src="{{ ovqat.image.url }}" 
-                                     alt="{{ ovqat.name }}" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                
+                        <div class="group bg-[#191919] border border-[#34312B] overflow-hidden hover:border-[#C5A46D]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+
+                            <div class="relative aspect-[4/3] overflow-hidden bg-[#101010]">
+                                <img src="{{ ovqat.image.url }}"
+                                     alt="{{ ovqat.name }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+
                                 {% if ovqat.discount %}
                                 <div class="absolute top-3 left-3">
-                                    <span class="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
-                                        -{{ ovqat.discount }}%
+                                    <span class="bg-[#C5A46D] text-[#101010] text-[10px] font-semibold tracking-wider px-2.5 py-1">
+                                        −{{ ovqat.discount }}%
                                     </span>
                                 </div>
                                 {% endif %}
                             </div>
 
-                            <div class="p-4 flex flex-col flex-grow">
-                                <h3 class="font-semibold text-gray-900 text-base mb-1.5 line-clamp-1">
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="font-serif text-lg text-[#F4F0E8] group-hover:text-[#C5A46D] transition-colors mb-1.5 line-clamp-1">
                                     {{ ovqat.name }}
                                 </h3>
-                                <p class="text-sm text-gray-500 line-clamp-2 mb-4 flex-grow">
+                                <p class="text-sm text-[#A6A098] line-clamp-2 mb-5 flex-grow leading-relaxed">
                                     {{ ovqat.info }}
                                 </p>
 
                                 <div class="flex items-center justify-between mt-auto">
                                     <div class="flex flex-col">
                                         {% if ovqat.discount %}
-                                            <span class="text-xs text-gray-400 line-through">{{ ovqat.price }} so‘m</span>
-                                            <span class="text-brand-600 font-bold text-base">{{ ovqat.get_price }} so‘m</span>
+                                            <span class="text-[11px] text-[#A6A098]/60 line-through">{{ ovqat.price }} so‘m</span>
+                                            <span class="text-[#C5A46D] font-medium">{{ ovqat.get_price }} so‘m</span>
                                         {% else %}
-                                            <span class="text-brand-600 font-bold text-base">{{ ovqat.get_price }} so‘m</span>
+                                            <span class="text-[#C5A46D] font-medium">{{ ovqat.get_price }} so‘m</span>
                                         {% endif %}
                                     </div>
 
-                                    <a href="{% url 'add_savat' ovqat_id=ovqat.id %}?url=menu" 
-                                       class="w-10 h-10 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center transition shadow-sm hover:shadow active:scale-95">
+                                    <a href="{% url 'add_savat' ovqat_id=ovqat.id %}?url=menu"
+                                       class="w-10 h-10 border border-[#C5A46D]/40 text-[#C5A46D] hover:bg-[#C5A46D] hover:text-[#101010] flex items-center justify-center transition duration-300">
                                         <i class="fa-solid fa-plus text-sm"></i>
                                     </a>
                                 </div>
@@ -98,8 +103,35 @@
 
                 </div>
             </section>
-        
+
         {% endif %}
         {% endfor %}
     </div>
+
+    <script>
+        (function () {
+            const links = document.querySelectorAll('[data-category-link]');
+            links.forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    links.forEach((el) => {
+                        el.classList.remove('border-[#C5A46D]', 'text-[#C5A46D]', 'bg-[#C5A46D]/10');
+                    });
+                    link.classList.add('border-[#C5A46D]', 'text-[#C5A46D]', 'bg-[#C5A46D]/10');
+
+                    target.classList.add('ring-1', 'ring-[#C5A46D]/40');
+                    setTimeout(() => {
+                        target.classList.remove('ring-1', 'ring-[#C5A46D]/40');
+                    }, 900);
+                });
+            });
+        })();
+    </script>
 {% endblock %}

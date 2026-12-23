@@ -1,23 +1,30 @@
-<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0">
-                    <a href="{% url 'home' %}" class="text-2xl font-bold text-amber-600 tracking-wider">GOURMET OASIS</a>
-                </div>
-                <div class="hidden lg:block">
-                    <div class="ml-10 flex items-baseline space-x-6 font-medium">
-                        {% for i in links %}
-                            <a href="{% url i.url_name %}" class="{{i.class}}">{{ i.name }}</a>
-                        {% endfor %}
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="{% url 'savat' %}" class="relative p-2 text-gray-600 hover:text-amber-600 transition">
-                        <i class="fa-solid fa-basket-shopping text-xl"></i>
-                        <span class="absolute -top-1 -right-1 bg-amber-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">{{ savat_count }}</span>
-                    </a>
-                    <a href="{% url 'aloqa' %}" class="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition duration-300">Stol band qilish</a>
-                </div>
+<nav class="sticky top-0 z-50 bg-[#101010]/85 backdrop-blur-md border-b border-aurelia-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            <a href="{% url 'home' %}" class="font-serif text-xl md:text-2xl tracking-[0.22em] text-aurelia-text hover:text-aurelia-gold transition">
+                AURELIA
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-aurelia-muted">
+                <a href="{% url 'home' %}" class="link-gold hover:text-aurelia-text transition">Bosh sahifa</a>
+                <a href="{% url 'about_us' %}" class="link-gold hover:text-aurelia-text transition">Biz haqimizda</a>
+                <a href="{% url 'menu' %}" class="link-gold hover:text-aurelia-text transition">Menyu</a>
+                <a href="{% url 'xodimlar' %}" class="link-gold hover:text-aurelia-text transition">Xodimlarimiz</a>
+                <a href="{% url 'branch' %}" class="link-gold hover:text-aurelia-text transition">Filiallar</a>
+                <a href="{% url 'aloqa' %}" class="link-gold hover:text-aurelia-text transition">Aloqa</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="{% url 'savat' %}" class="relative p-2.5 text-aurelia-text hover:text-aurelia-gold transition">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    {% if savat_count %}
+                    <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-aurelia-gold text-aurelia-bg text-[10px] font-semibold rounded-full flex items-center justify-center px-1">{{ savat_count }}</span>
+                    {% else %}
+                    <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-aurelia-gold text-aurelia-bg text-[10px] font-semibold rounded-full flex items-center justify-center px-1">0</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'aloqa' %}" class="hidden sm:inline-flex items-center border border-aurelia-gold/60 hover:bg-aurelia-gold hover:text-aurelia-bg text-aurelia-gold px-5 py-2 text-xs font-medium tracking-widest uppercase transition duration-300">
+                    Stol band qilish
+                </a>
             </div>
         </div>
+    </div>
 </nav>

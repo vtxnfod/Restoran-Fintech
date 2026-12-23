@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
-{% block title %}Savat - Gourmet Oasis{% endblock %}
+{% block title %}Savat — Gourmet Oasis{% endblock %}
 
 {% block content %}
-    <section class="py-10 md:py-14">
+    <section class="py-16 md:py-24 bg-ink-950">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
 
-            <div class="mb-10">
-                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">Sizning savatingiz</h1>
-                <p class="mt-2 text-gray-500">Tanlagan taomlaringizni ko‘rib chiqing va buyurtmani rasmiylashtiring.</p>
+            <div class="mb-12">
+                <span class="inline-block text-gold-500 text-[11px] font-medium tracking-[0.28em] uppercase mb-3">
+                    Buyurtma
+                </span>
+                <h1 class="font-serif text-4xl md:text-5xl text-cream-100">Sizning savatingiz</h1>
+                <p class="mt-3 text-muted">Tanlagan taomlaringizni ko‘rib chiqing va buyurtmani rasmiylashtiring.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
@@ -16,73 +19,73 @@
                 <div class="lg:col-span-7 xl:col-span-8 space-y-4">
 
                     {% for i in maxsulotlar %}
-                    <div class="group bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-5 hover:shadow-md hover:border-brand-100 transition duration-300">
-                        
+                    <div class="group bg-ink-900 border border-white/5 p-5 flex flex-col sm:flex-row sm:items-center gap-5 hover:border-gold-500/20 transition duration-500">
+
                         <div class="flex items-center gap-4 flex-1 min-w-0">
-                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gray-50">
-                                <img src="{{ i.ovqat.image.url }}" alt="{{ i.ovqat.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 overflow-hidden flex-shrink-0 bg-ink-800 border border-white/5">
+                                <img src="{{ i.ovqat.image.url }}" alt="{{ i.ovqat.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                             </div>
                             <div class="min-w-0">
-                                <h3 class="font-semibold text-gray-900 text-base sm:text-lg truncate">{{ i.ovqat.name }}</h3>
-                                <p class="text-sm text-gray-500 mt-0.5">
+                                <h3 class="font-serif text-lg text-cream-100 truncate">{{ i.ovqat.name }}</h3>
+                                <p class="text-sm text-muted mt-0.5">
                                     {% if i.ovqat.discount %}
-                                        <span class="text-emerald-600 font-medium">{{ i.ovqat.get_price }} UZS</span>
+                                        <span class="text-gold-500">{{ i.ovqat.get_price }} UZS</span>
                                     {% else %}
-                                        <span class="text-brand-600 font-medium">{{ i.ovqat.get_price }} UZS</span>
+                                        <span class="text-gold-500">{{ i.ovqat.get_price }} UZS</span>
                                     {% endif %}
-                                    <span class="text-gray-400"> / dona</span>
+                                    <span class="text-muted/60"> / dona</span>
                                 </p>
                             </div>
                         </div>
 
                         <div class="flex items-center justify-between sm:justify-end gap-5 sm:gap-6 w-full sm:w-auto">
-                            
-                            <div class="flex items-center bg-gray-50 rounded-xl border border-gray-200 overflow-hidden">
-                                <a href="{% url 'remove_savat' savat_id=i.id %}" 
-                                   class="w-9 h-9 flex items-center justify-center text-gray-500 hover:bg-white hover:text-brand-600 transition">
+
+                            <div class="flex items-center border border-white/10 overflow-hidden">
+                                <a href="{% url 'remove_savat' savat_id=i.id %}"
+                                   class="w-9 h-9 flex items-center justify-center text-muted hover:text-gold-500 hover:bg-ink-800 transition">
                                     <i class="fa-solid fa-minus text-xs"></i>
                                 </a>
-                                <span class="w-10 text-center text-sm font-semibold text-gray-800">{{ i.quantity }}</span>
-                                <a href="{% url 'add_savat' ovqat_id=i.ovqat.id %}" 
-                                   class="w-9 h-9 flex items-center justify-center text-gray-500 hover:bg-white hover:text-brand-600 transition">
+                                <span class="w-10 text-center text-sm font-medium text-cream-100">{{ i.quantity }}</span>
+                                <a href="{% url 'add_savat' ovqat_id=i.ovqat.id %}"
+                                   class="w-9 h-9 flex items-center justify-center text-muted hover:text-gold-500 hover:bg-ink-800 transition">
                                     <i class="fa-solid fa-plus text-xs"></i>
                                 </a>
                             </div>
 
                             <div class="text-right min-w-[90px]">
-                                <p class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Jami</p>
-                                <p class="text-lg font-bold text-gray-900">{{ i.get_total_price }}</p>
+                                <p class="text-[10px] tracking-widest uppercase text-muted">Jami</p>
+                                <p class="text-lg font-medium text-cream-100">{{ i.get_total_price }}</p>
                             </div>
 
-                            <a href="{% url 'delete_one_savat' savat_id=i.id one_delete=1 %}" 
-                               class="w-9 h-9 flex items-center justify-center rounded-full text-gray-400 hover:bg-red-50 hover:text-red-500 transition">
+                            <a href="{% url 'delete_one_savat' savat_id=i.id one_delete=1 %}"
+                               class="w-9 h-9 flex items-center justify-center text-muted hover:text-red-400 transition">
                                 <i class="fa-solid fa-trash-can text-sm"></i>
                             </a>
                         </div>
                     </div>
                     {% empty %}
-                    <div class="bg-white rounded-2xl border border-dashed border-gray-200 py-16 px-6 text-center">
-                        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-50 flex items-center justify-center">
-                            <i class="fa-solid fa-basket-shopping text-2xl text-brand-500"></i>
+                    <div class="bg-ink-900 border border-dashed border-white/10 py-20 px-6 text-center">
+                        <div class="w-14 h-14 mx-auto mb-5 border border-gold-500/30 flex items-center justify-center">
+                            <i class="fa-solid fa-basket-shopping text-xl text-gold-500"></i>
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Savat hozircha bo‘sh</h3>
-                        <p class="text-gray-500 text-sm mb-6">Menyudan yoqtirgan taomlaringizni qo‘shing</p>
-                        <a href="{% url 'menu' %}" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition">
+                        <h3 class="font-serif text-xl text-cream-100 mb-2">Savat hozircha bo‘sh</h3>
+                        <p class="text-muted text-sm mb-8">Menyudan yoqtirgan taomlaringizni qo‘shing</p>
+                        <a href="{% url 'menu' %}" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-ink-950 px-7 py-3 text-xs font-semibold tracking-[0.15em] uppercase transition">
                             Menyuga o‘tish
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
                     {% endfor %}
 
                     {% if maxsulotlar %}
-                    <div class="flex flex-wrap items-center gap-4 pt-3">
-                        <a href="{% url 'menu' %}" class="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700 transition">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="{% url 'menu' %}" class="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-gold-500 hover:text-gold-400 transition">
+                            <i class="fa-solid fa-arrow-left text-[10px]"></i>
                             Menyuga qaytish
                         </a>
-                        <span class="text-gray-300">|</span>
-                        <a href="{% url 'clear_savat' %}" class="inline-flex items-center gap-2 text-sm font-medium text-red-500 hover:text-red-600 transition">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        <span class="text-white/10">|</span>
+                        <a href="{% url 'clear_savat' %}" class="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-red-400/80 hover:text-red-400 transition">
+                            <i class="fa-solid fa-trash-can text-[10px]"></i>
                             Savatni tozalash
                         </a>
                     </div>
@@ -90,23 +93,23 @@
                 </div>
 
                 <div class="lg:col-span-5 xl:col-span-4">
-                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sticky top-28">
-                        
-                        <h2 class="text-lg font-bold text-gray-900 mb-5">Buyurtma xulosasi</h2>
+                    <div class="bg-ink-900 border border-white/5 p-7 sticky top-28">
+
+                        <h2 class="font-serif text-2xl text-cream-100 mb-6">Buyurtma xulosasi</h2>
 
                         {% if maxsulotlar %}
-                        <div class="space-y-3 text-sm mb-6">
-                            <div class="flex justify-between text-gray-600">
+                        <div class="space-y-3 text-sm mb-7">
+                            <div class="flex justify-between text-muted">
                                 <span>Mahsulotlar</span>
-                                <span class="font-medium text-gray-900">{{ absolute_total_price }} so‘m</span>
+                                <span class="text-cream-100">{{ absolute_total_price }} so‘m</span>
                             </div>
-                            <div class="flex justify-between text-gray-600">
+                            <div class="flex justify-between text-muted">
                                 <span>Yetkazib berish</span>
-                                <span class="font-medium text-gray-900">10 000 so‘m</span>
+                                <span class="text-cream-100">10 000 so‘m</span>
                             </div>
-                            <div class="pt-3 border-t border-gray-100 flex justify-between items-center">
-                                <span class="font-semibold text-gray-900">Jami to‘lov</span>
-                                <span class="text-xl font-bold text-brand-600">{{ with_dostavka }} so‘m</span>
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <span class="text-cream-100 font-medium">Jami to‘lov</span>
+                                <span class="text-xl font-serif text-gold-500">{{ with_dostavka }} so‘m</span>
                             </div>
                         </div>
                         {% endif %}
@@ -115,54 +118,73 @@
                             {% csrf_token %}
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Filial</label>
-                                <select name="branch_id" required
-                                        class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition text-sm text-gray-700">
-                                    <option value="" disabled selected>Filialni tanlang</option>
+                                <label for="id_branch" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Filial
+                                </label>
+                                <select id="id_branch" name="branch_id" required
+                                        class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] focus:border-[#C5A46D] focus:outline-none transition text-sm">
+                                    <option value="" disabled selected class="bg-[#191919] text-[#A6A098]">Filialni tanlang</option>
                                     {% for b in branches %}
-                                        <option value="{{ b.id }}">{{ b.name }}</option>
+                                        <option value="{{ b.id }}" class="bg-[#191919] text-[#F4F0E8]">{{ b.name }}</option>
                                     {% endfor %}
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Buyurtma turi</label>
-                                <select name="order_type"
-                                        class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition text-sm">
-                                    <option value="delivery">Yetkazib berish</option>
-                                    <option value="pickup">Olib ketish</option>
-                                    <option value="dine_in">Zalda</option>
+                                <label for="id_order_type" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Buyurtma turi
+                                </label>
+                                <select id="id_order_type" name="order_type"
+                                        class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] focus:border-[#C5A46D] focus:outline-none transition text-sm">
+                                    <option value="delivery" class="bg-[#191919] text-[#F4F0E8]">Yetkazib berish</option>
+                                    <option value="pickup" class="bg-[#191919] text-[#F4F0E8]">Olib ketish</option>
+                                    <option value="dine_in" class="bg-[#191919] text-[#F4F0E8]">Zalda</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Ismingiz</label>
-                                <input name="ism" type="text" required placeholder="Alisher"
-                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition text-sm">
+                                <label for="id_ism" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Ismingiz
+                                </label>
+                                <input id="id_ism" name="ism" type="text" required placeholder="Alisher"
+                                    class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] placeholder-[#A6A098]/60 focus:border-[#C5A46D] focus:outline-none transition text-sm">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Telefon raqam</label>
-                                <input name="phone" type="tel" required placeholder="+998 90 123 45 67"
-                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition text-sm">
+                                <label for="id_phone" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Telefon raqam
+                                </label>
+                                <input id="id_phone" name="phone" type="tel" required placeholder="+998 90 123 45 67"
+                                    class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] placeholder-[#A6A098]/60 focus:border-[#C5A46D] focus:outline-none transition text-sm">
+                            </div>
+
+                            <div id="address-field-wrapper">
+                                <label for="id_address" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Yetkazib berish manzili
+                                </label>
+                                <textarea id="id_address" name="address" rows="2" required placeholder="Ko‘cha, uy raqami, mo‘ljal..."
+                                        class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] placeholder-[#A6A098]/60 focus:border-[#C5A46D] focus:outline-none transition text-sm resize-none"></textarea>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Yetkazib berish manzili</label>
-                                <textarea name="address" rows="2" required placeholder="Ko‘cha, uy raqami, mo‘ljal..."
-                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition text-sm resize-none"></textarea>
+                                <label for="id_comment" class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A6A098] mb-2">
+                                    Izoh (ixtiyoriy)
+                                </label>
+                                <input id="id_comment" name="comment" type="text" placeholder="Masalan: eshik qo‘ng‘irog‘ini bosing..."
+                                    class="w-full px-4 py-3.5 bg-[#101010] border border-[#34312B] text-[#F4F0E8] placeholder-[#A6A098]/60 focus:border-[#C5A46D] focus:outline-none transition text-sm">
                             </div>
 
-                            <div id="order-feedback" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+                            <div id="order-feedback" class="hidden px-4 py-3 text-sm font-medium border"></div>
 
                             <button id="order-submit-btn" type="submit"
-                                    class="w-full mt-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white py-3.5 rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2">
+                                    class="w-full mt-2 bg-[#C5A46D] hover:bg-[#b3925b] text-[#101010] py-4 text-xs font-semibold tracking-[0.2em] uppercase transition duration-300 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
                                 Buyurtmani tasdiqlash
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </button>
                         </form>
 
-                        <p class="mt-4 text-center text-xs text-gray-400">
+
+                        <p class="mt-5 text-center text-[11px] text-muted tracking-wide">
                             Buyurtma berish orqali siz shartlarga rozilik bildirasiz
                         </p>
                     </div>
@@ -180,15 +202,34 @@
         const submitBtn = document.getElementById('order-submit-btn');
         const badge = document.getElementById('cart-badge');
 
+        const orderTypeSelect = document.getElementById('id_order_type');
+        const addressWrapper = document.getElementById('address-field-wrapper');
+        const addressInput = document.getElementById('id_address');
+
         if (!form) return;
+
+        function toggleAddressField() {
+            if (!orderTypeSelect || !addressWrapper || !addressInput) return;
+            const isDelivery = orderTypeSelect.value === 'delivery';
+            addressWrapper.classList.toggle('hidden', !isDelivery);
+            addressInput.required = isDelivery;
+            if (!isDelivery) {
+                addressInput.value = '';
+            }
+        }
+
+        if (orderTypeSelect) {
+            orderTypeSelect.addEventListener('change', toggleAddressField);
+            toggleAddressField();
+        }
 
         function showMessage(text, isError) {
             feedback.textContent = text;
-            feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border', 'border-red-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            feedback.classList.remove('hidden');
             if (isError) {
-                feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+                feedback.className = 'px-4 py-3 text-sm font-medium border border-red-500/40 bg-red-500/10 text-red-300';
             } else {
-                feedback.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
+                feedback.className = 'px-4 py-3 text-sm font-medium border border-[#C5A46D]/40 bg-[#C5A46D]/10 text-[#C5A46D]';
             }
         }
 
@@ -208,7 +249,7 @@
             const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
 
             submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
             try {
                 const res = await fetch('/api/orders/create/', {
@@ -224,6 +265,7 @@
 
                 if (res.ok) {
                     form.reset();
+                    toggleAddressField();
                     if (badge) {
                         badge.textContent = '0';
                         badge.classList.add('hidden');
@@ -237,9 +279,10 @@
                 showMessage('Server bilan bog‘lanishda xatolik yuz berdi.', true);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
         });
     })();
 </script>
+
 {% endblock %}

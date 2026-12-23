@@ -1,6 +1,7 @@
 from django.shortcuts import render, HttpResponse, redirect
 from .models import Category, Menu, Xodim, Branch, Savat
 from .utils import send_receipt_tg
+
 import requests
 
 
@@ -191,12 +192,8 @@ def remove_savat(request, savat_id, one_delete=0):
         
 
 def clear_savat(request):
-    session_key = request.session.session_key
-    
-    try:
-        Savat.objects.filter(session_key=get_session_key(request)).delete()
-    except:
-        ...
+    session_key = get_session_key(request)
+    Savat.objects.filter(session_key=session_key).delete()
     return redirect('savat')
 
 
@@ -205,7 +202,7 @@ def clear_savat(request):
 
 def order(request):
 
-    if request.method == "POST":
+    if request.method.POST:
 
         # savat = Savat.objects.filter(user=request.user)
         savat = Savat.objects.filter(session_key=get_session_key(request))

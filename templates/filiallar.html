@@ -1,84 +1,87 @@
 {% extends 'base.html' %}
 
-{% block title %}Filiallarimiz - Gourmet Oasis{% endblock %}
+{% block title %}Filiallarimiz — AURELIA{% endblock %}
 
 {% block content %}
-    <section class="relative h-[340px] md:h-[400px] flex items-center justify-center overflow-hidden">
+    <!-- HERO -->
+    <section class="relative h-[380px] md:h-[440px] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
-                 alt="Restaurant" 
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1920&q=80"
+                 alt="Restaurant"
                  class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/70"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#101010]/80 via-[#101010]/55 to-[#101010]"></div>
         </div>
-        
+
         <div class="relative z-10 text-center px-4 max-w-2xl mx-auto">
-            <span class="inline-block text-amber-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3 drop-shadow">
-                Bizning Manzillar
+            <span class="inline-block text-[#C5A46D] text-[11px] font-medium tracking-[0.28em] uppercase mb-5">
+                Bizning manzillar
             </span>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4">
-                Restoran Filiallarimiz
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-[#F4F0E8] mb-5">
+                Filiallarimiz
             </h1>
-            <p class="text-gray-300 text-base md:text-lg leading-relaxed">
+            <p class="text-[#A6A098] text-base md:text-lg leading-relaxed max-w-lg mx-auto">
                 O‘zingizga eng yaqin bo‘lgan filialimizni tanlang va shinam muhitda premium taomlardan bahramand bo‘ling.
             </p>
         </div>
     </section>
 
-    <section class="py-16 md:py-24">
+    <!-- BRANCHES -->
+    <section class="py-24 md:py-32 bg-[#191919]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                
+
                 {% for i in filiallar %}
-                <div class="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-xl hover:border-brand-100 transition-all duration-300 flex flex-col">
-                    
-                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl mb-5 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <i class="fa-solid fa-location-dot"></i>
+                <div class="group bg-[#101010] border border-[#34312B] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C5A46D] hover:bg-[#141414] hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col">
+
+                    <div class="w-11 h-11 border border-[#C5A46D]/40 flex items-center justify-center text-[#C5A46D] mb-6 transition-all duration-300 group-hover:bg-[#C5A46D] group-hover:text-[#101010] group-hover:border-[#C5A46D]">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
                     </div>
 
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">{{ i.name }}</h3>
+                    <h3 class="font-serif text-2xl text-[#F4F0E8] mb-5 transition-colors duration-300 group-hover:text-[#C5A46D]">
+                        {{ i.name }}
+                    </h3>
 
-                    <div class="space-y-3 text-sm text-gray-600 flex-grow">
+                    <div class="space-y-3 text-sm text-[#A6A098] flex-grow">
                         <p class="flex items-start gap-3">
-                            <i class="fa-solid fa-map-marker-alt text-brand-500 mt-0.5 w-4"></i>
+                            <i class="fa-solid fa-map-marker-alt text-[#C5A46D]/70 mt-0.5 w-4 transition-colors duration-300 group-hover:text-[#C5A46D]"></i>
                             <span>{{ i.address }}</span>
                         </p>
                         <p class="flex items-center gap-3">
-                            <i class="fa-solid fa-phone text-brand-500 w-4"></i>
+                            <i class="fa-solid fa-phone text-[#C5A46D]/70 w-4 transition-colors duration-300 group-hover:text-[#C5A46D]"></i>
                             <span>{{ i.get_phone }}</span>
                         </p>
                         <p class="flex items-center gap-3">
-                            <i class="fa-solid fa-clock text-brand-500 w-4"></i>
+                            <i class="fa-solid fa-clock text-[#C5A46D]/70 w-4 transition-colors duration-300 group-hover:text-[#C5A46D]"></i>
                             <span>{{ i.get_time }}</span>
                         </p>
                     </div>
 
-                    <div class="pt-5 mt-5 border-t border-gray-100 flex items-center justify-between">
+                    <div class="pt-6 mt-6 border-t border-[#34312B] flex items-center justify-between transition-colors duration-300 group-hover:border-[#C5A46D]/30">
                         {% if i.is_24_7 %}
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span class="inline-flex items-center gap-2 text-[11px] tracking-widest uppercase text-[#C5A46D]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C5A46D]"></span>
                                 24/7 ochiq
                             </span>
                         {% else %}
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                            <span class="inline-flex items-center gap-2 text-[11px] tracking-widest uppercase text-[#A6A098] transition-colors duration-300 group-hover:text-[#F4F0E8]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C5A46D]/60 group-hover:bg-[#C5A46D] transition-colors duration-300"></span>
                                 Ochiq
                             </span>
                         {% endif %}
 
-                        <a href="{% url 'aloqa' %}" 
-                           class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
+                        <a href="{% url 'aloqa' %}"
+                           class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[#C5A46D] hover:text-[#F4F0E8] transition-colors duration-300">
                             Band qilish
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
                 {% empty %}
-                <div class="col-span-full py-20 text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-brand-50 flex items-center justify-center">
-                        <i class="fa-solid fa-store text-2xl text-brand-500"></i>
+                <div class="col-span-full py-24 text-center">
+                    <div class="w-14 h-14 mx-auto mb-5 border border-[#C5A46D]/30 flex items-center justify-center">
+                        <i class="fa-solid fa-store text-xl text-[#C5A46D]"></i>
                     </div>
-                    <p class="text-gray-500">Hozircha filiallar ma’lumoti yo‘q</p>
+                    <p class="text-[#A6A098]">Hozircha filiallar ma’lumoti yo‘q</p>
                 </div>
                 {% endfor %}
 
