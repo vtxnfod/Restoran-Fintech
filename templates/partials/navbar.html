@@ -5,15 +5,35 @@
                 AURELIA
             </a>
             <div class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-aurelia-muted">
-                <a href="{% url 'home' %}" class="link-gold hover:text-aurelia-text transition">Bosh sahifa</a>
-                <a href="{% url 'about_us' %}" class="link-gold hover:text-aurelia-text transition">Biz haqimizda</a>
-                <a href="{% url 'menu' %}" class="link-gold hover:text-aurelia-text transition">Menyu</a>
-                <a href="{% url 'xodimlar' %}" class="link-gold hover:text-aurelia-text transition">Xodimlarimiz</a>
-                <a href="{% url 'branch' %}" class="link-gold hover:text-aurelia-text transition">Filiallar</a>
-                <a href="{% url 'aloqa' %}" class="link-gold hover:text-aurelia-text transition">Aloqa</a>
+                {% with current_url=request.resolver_match.url_name %}
+                    <a href="{% url 'home' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'home' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Bosh sahifa
+                    </a>
+                    <a href="{% url 'about_us' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'about_us' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Biz haqimizda
+                    </a>
+                    <a href="{% url 'menu' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'menu' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Menyu
+                    </a>
+                    <a href="{% url 'xodimlar' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'xodimlar' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Xodimlarimiz
+                    </a>
+                    <a href="{% url 'branch' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'branch' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Filiallar
+                    </a>
+                    <a href="{% url 'aloqa' %}"
+                       class="link-gold transition hover:text-aurelia-text {% if current_url == 'aloqa' %}text-[#C5A46D] border-b border-[#C5A46D] pb-1{% endif %}">
+                        Aloqa
+                    </a>
+                {% endwith %}
             </div>
             <div class="flex items-center gap-3">
-                <a href="{% url 'savat' %}" class="relative p-2.5 text-aurelia-text hover:text-aurelia-gold transition">
+                <a href="{% url 'savat' %}" class="relative p-2.5 transition {% if request.resolver_match.url_name == 'savat' %}text-[#C5A46D]{% else %}text-aurelia-text hover:text-aurelia-gold{% endif %}">
                     <i class="fa-solid fa-basket-shopping text-lg"></i>
                     {% if savat_count %}
                     <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-aurelia-gold text-aurelia-bg text-[10px] font-semibold rounded-full flex items-center justify-center px-1">{{ savat_count }}</span>

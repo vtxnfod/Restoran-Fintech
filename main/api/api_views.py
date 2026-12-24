@@ -8,6 +8,29 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from main.services import assign_order_to_courier
 from main.views import get_session_key
 from rest_framework.generics import CreateAPIView
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from rest_framework import status
+from main.models import Order, Xodim
+from .permissions import IsStaffMember, IsSameBranch, get_staff_profile
+
+ALLOWED_TRANSITIONS = {
+    'new': ['cooking', 'cancelled'],
+    'cooking': ['ready', 'cancelled'],
+    'ready': ['on_way', 'completed', 'cancelled'],
+    'on_way': ['completed', 'cancelled'],
+    'completed': [],
+    'cancelled': [],
+}
+
+# Какие роли какие статусы могут выставлять
+ROLE_ALLOWED_STATUSES = {
+    'chef': {'cooking', 'ready'},
+    'conditer': {'cooking', 'ready'},
+    'courier': {'on_way', 'completed'},
+    'manajer': {'new', 'cooking', 'ready', 'on_way', 'completed', 'cancelled'},
+}
+
 class CreateOrderAPIView( APIView):
     permission_classes = [IsAuthenticated]
     
@@ -55,10 +78,82 @@ class TakeOrderAPIView(APIView):
         except ValueError as e:
             return Response({'error':str(e)}, status=HTTP_400_BAD_REQUEST)
         
-        
-
 
 class CreateReservationAPIView(CreateAPIView):
     permission_classes = [AllowAny]
     serializer_class = ReserveSerializer
     queryset = Reservation.objects.all()
+
+
+
+class OrderStatusUpdateView(APIView):
+    # Сначала проверяем, что пользователь вошёл и является сотрудником (или суперюзером)
+    permission_classes = [IsStaffMember]
+
+    def post(self, request, pk):
+        order = get_object_or_404(Order, pk=pk)
+
+        # Проверяем, что заказ относится к филиалу этого сотрудника
+        branch_perm = IsSameBranch()
+        if not branch_perm.has_object_permission(request, self, order):
+            return Response(
+                {'detail': 'Заказ относится к другому филиалу.'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        new_status = request.data.get('status')
+        valid_statuses = dict(Order._meta.get_field('status').choices)
+        if new_status not in valid_statuses:
+            return Response(
+                {'detail': f'Неизвестный статус "{new_status}".'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Проверка прав по роли сотрудника
+        staff = get_staff_profile(request.user)
+        if not request.user.is_superuser:
+            allowed_for_role = ROLE_ALLOWED_STATUSES.get(staff.position, set())
+            if new_status not in allowed_for_role:
+                return Response(
+                    {'detail': f'Роль "{staff.position}" не может перевести заказ в статус "{new_status}".'},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+
+        # Проверка допустимого перехода по цепочке статусов
+        allowed_next = ALLOWED_TRANSITIONS.get(order.status, [])
+        if new_status not in allowed_next:
+            return Response(
+                {'detail': f'Нельзя перевести заказ из "{order.status}" в "{new_status}".'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Особая логика для доставки: при переходе в "on_way" нужен курьер
+        if new_status == 'on_way':
+            if staff and staff.position == 'courier':
+                order.courier = staff
+            elif request.data.get('courier_id'):
+                courier = get_object_or_404(
+                    Xodim,
+                    pk=request.data.get('courier_id'),
+                    position='courier',
+                    filial=order.branch,
+                )
+                order.courier = courier
+            elif not order.courier:
+                return Response(
+                    {'detail': 'Для перевода в статус "on_way" нужен курьер.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        order.status = new_status
+        order.save(update_fields=['status', 'courier', 'updated_at'])
+
+        return Response(
+            {
+                'id': order.id,
+                'status': order.status,
+                'status_display': order.get_status_display(),
+                'courier_id': order.courier_id,
+            },
+            status=status.HTTP_200_OK,
+        )

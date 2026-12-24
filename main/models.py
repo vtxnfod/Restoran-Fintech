@@ -27,6 +27,13 @@ class Restaurant(models.Model):
         if not self.slug:
             self.slug =  slugify(self.name)
         return super(Restaurant, self).save(*args, **kwargs)
+    
+    def __str__(self):
+        return f'{self.name}'
+    
+    class Meta:
+        verbose_name = 'Restaurant'
+        verbose_name_plural = 'Restaurants'
 
 class Category(models.Model):
     name = models.CharField(max_length=56)
