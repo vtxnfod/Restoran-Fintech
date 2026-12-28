@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'main',
     'rest_framework',
     'drf_spectacular',
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
 ]
 
 MIDDLEWARE = [
@@ -141,6 +143,10 @@ MAILERS = {
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ),
 }
 
 SPECTACULAR_SETTINGS = {
@@ -151,4 +157,4 @@ SPECTACULAR_SETTINGS = {
 
 
 
-TG_TOKEN=os.getenv("TG_TOKEN")
+TG_TOKEN = os.getenv("TG_TOKEN")

@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from rest_framework.serializers import Serializer
 from main.models import OrderItem, Order, Reservation
+from django.contrib.auth import get_user_model
+User = get_user_model()
 
 
 class OrderCreateSerializer(serializers.Serializer):
@@ -31,3 +33,36 @@ class ReserveSerializer(serializers.ModelSerializer):
         model = Reservation
         fields = "__all__"
         read_only_fields = ['status', 'created_at']
+        
+
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, min_length=6)
+
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'password')
+
+    def create(self, validated_data):
+        # Создаём неактивным до подтверждения OTP
+        user = User.objects.create_user(
+            username=validated_data['username'],
+            email=validated_data.get('email', ''),
+            password=validated_data['password'],
+            is_active=False,
+        )
+        return user
+
+
+class VerifyOTPSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    code = serializers.CharField(max_length=6)
+
+
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+
+
+class LogoutSerializer(serializers.Serializer):
+    refresh = serializers.CharField()
