@@ -273,7 +273,7 @@ class Reservation(models.Model):
         verbose_name = 'Reservation'
         verbose_name_plural = 'Reservations'
         
-class EmailOTP(models.Model):
+class OTP(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='otps')
     code = models.CharField(max_length=6)
     created_at = models.DateTimeField(auto_now_add=True)

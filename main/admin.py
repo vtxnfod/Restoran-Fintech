@@ -96,7 +96,7 @@ class BranchAdmin(admin.ModelAdmin):
 
 @admin.register(Xodim)
 class XodimAdmin(admin.ModelAdmin):
-    list_display = ['fio', 'position', 'yosh', 'exp', 'maosh', 'show_info', 'filial']
+    list_display = ['id','fio', 'position', 'yosh', 'exp', 'maosh', 'show_info', 'filial']
     list_display_links = ['fio', 'position']
     
     @admin.display(description='Info', empty_value='???', ordering='info')

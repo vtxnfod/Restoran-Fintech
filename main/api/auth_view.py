@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from main.models import EmailOTP
+from main.models import OTP
 from .serializers import (
     RegisterSerializer,
     VerifyOTPSerializer,
@@ -25,8 +25,8 @@ class RegisterAPIView(APIView):
         user = serializer.save()
 
         # Генерируем и сохраняем OTP
-        code = EmailOTP.generate_code()
-        EmailOTP.objects.create(user=user, code=code)
+        code = OTP.generate_code()
+        OTP.objects.create(user=user, code=code)
 
         # Здесь отправка кода (в dev-режиме просто печатаем в консоль)
         print(f"OTP для {user.username}: {code}")
@@ -52,7 +52,7 @@ class VerifyOTPAPIView(APIView):
         except User.DoesNotExist:
             return Response({"error": "Пользователь не найден."}, status=status.HTTP_404_NOT_FOUND)
 
-        otp = EmailOTP.objects.filter(user=user, code=code, is_used=False).last()
+        otp = OTP.objects.filter(user=user, code=code, is_used=False).last()
         if not otp:
             return Response({"error": "Неверный OTP-код."}, status=status.HTTP_400_BAD_REQUEST)
 
