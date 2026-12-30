@@ -35,6 +35,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'main',
     'unfold',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -42,7 +43,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main',
     'rest_framework',
     'drf_spectacular',
     'rest_framework_simplejwt',
@@ -154,6 +154,16 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'Multi-tenant restaurant operations, KDS & delivery API',
     'VERSION': '1.0.0',
 }
+
+AUTH_USER_MODEL = "main.User" 
+AUTHENTICATION_BACKENDS = [
+    "accounts.models.PhoneOrUsernameBackend",  # твой бэкенд по телефону или username
+    "django.contrib.auth.backends.ModelBackend",  # запасной стандартный бэкенд
+]
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "home"
+
 
 
 

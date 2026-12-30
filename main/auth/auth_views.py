@@ -1,128 +1,137 @@
+import uuid
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import redirect, render
-from django.utils import timezone
 from django.views.decorators.http import require_POST
-from main.models import OTP
+from main.models import Otp
 
 User = get_user_model()
 
 
 def _find_user_by_login(login_value: str):
-    """Ищет пользователя по username или phone."""
+    """Ищет пользователя по phone или username."""
     value = (login_value or "").strip()
     if not value:
         return None
-    return User.objects.filter(Q(username=value) | Q(phone=value)).order_by("id").first()
+    return User.objects.filter(Q(phone=value) | Q(username=value)).order_by("id").first()
 
 
 def register_view(request):
     if request.method == "POST":
-        username = request.POST.get("username", "").strip()
-        phone = request.POST.get("phone", "").strip() or None
+        phone = request.POST.get("phone", "").strip()
+        username = request.POST.get("username", "").strip() or None
+        name = request.POST.get("name", "").strip()
         password = request.POST.get("password", "")
 
-        if not username or not password:
+        if not phone or not password:
             return render(
                 request,
                 "register.html",
-                {"error": "Укажите логин и пароль."},
+                {"error": "Укажите номер телефона и пароль."},
             )
 
-        if User.objects.filter(username=username).exists():
-            return render(
-                request,
-                "register.html",
-                {"error": "Пользователь с таким логином уже существует."},
-            )
-
-        if phone and User.objects.filter(phone=phone).exists():
+        if User.objects.filter(phone=phone).exists():
             return render(
                 request,
                 "register.html",
                 {"error": "Пользователь с таким номером телефона уже существует."},
             )
 
-        user = User.objects.create_user(
-            username=username,
-            phone=phone,
-            password=password,
-            is_active=False,
-            is_phone_verified=False,
+        if username and User.objects.filter(username=username).exists():
+            return render(
+                request,
+                "register.html",
+                {"error": "Пользователь с таким логином уже существует."},
+            )
+
+        # Генерируем ключ сессии OTP и код (в реальном проекте код уйдёт по SMS/Telegram)
+        otp_key = str(uuid.uuid4())
+        code = "123456"  # Здесь подставишь генерацию случайного кода
+
+        Otp.objects.create(
+            key=otp_key,
+            mobile=phone,
+            by="regis",
+            extra={
+                "phone": phone,
+                "username": username,
+                "name": name,
+                "password": password,
+                "code": code,
+            },
         )
 
-        otp = OTP.issue(user=user, purpose=OTP.Purpose.REGISTER, ttl_minutes=5)
-        # Для локальной разработки выводим код в консоль
-        print(f"OTP код для {user} (register): {otp.code}")
-
-        request.session["pending_otp_user_id"] = user.id
+        print(f"OTP для {phone} (regis): {code} | key={otp_key}")
+        request.session["otp_key"] = otp_key
         return redirect("verify_otp")
 
     return render(request, "register.html")
 
 
 def verify_otp_view(request):
-    pending_user_id = request.session.get("pending_otp_user_id")
-    if not pending_user_id:
+    otp_key = request.session.get("otp_key")
+    if not otp_key:
         return redirect("register")
 
-    try:
-        user = User.objects.get(id=pending_user_id)
-    except User.DoesNotExist:
-        request.session.pop("pending_otp_user_id", None)
+    otp = Otp.objects.filter(key=otp_key, is_expired=False, is_confirmed=False).first()
+    if not otp:
+        request.session.pop("otp_key", None)
         return redirect("register")
 
     if request.method == "POST":
-        code = request.POST.get("code", "").strip()
-        otp = (
-            OTP.objects.filter(
-                user=user,
-                purpose=OTP.Purpose.REGISTER,
-                is_used=False,
-            )
-            .order_by("-created_at")
-            .first()
-        )
+        input_code = request.POST.get("code", "").strip()
 
-        if not otp or otp.is_expired:
+        if not otp.check_time(minut=3):
             return render(
                 request,
                 "verify_otp.html",
-                {"error": "Код не найден или срок его действия истёк."},
+                {"error": "Срок действия кода истёк."},
             )
 
-        if otp.attempts >= otp.max_attempts:
-            otp.is_used = True
-            otp.save(update_fields=["is_used"])
+        if otp.tries >= 3:
+            otp.make_expire(conf=False)
             return render(
                 request,
                 "verify_otp.html",
-                {"error": "Превышено количество попыток ввода кода."},
+                {"error": "Превышено количество попыток."},
             )
 
-        if code != otp.code:
-            otp.attempts += 1
-            otp.save(update_fields=["attempts"])
+        expected_code = str(otp.extra.get("code", ""))
+        if input_code != expected_code:
+            otp.add_tries()
             return render(
                 request,
                 "verify_otp.html",
                 {"error": "Неверный код подтверждения."},
             )
 
-        otp.is_used = True
-        otp.save(update_fields=["is_used"])
+        # Код верный — подтверждаем OTP и создаём пользователя из extra
+        otp.make_expire(conf=True)
 
-        user.is_active = True
-        if user.phone:
-            user.is_phone_verified = True
-        user.save(update_fields=["is_active", "is_phone_verified"])
+        extra = otp.extra or {}
+        phone = extra.get("phone") or otp.mobile
+        username = extra.get("username")
+        name = extra.get("name", "")
+        password = extra.get("password", "")
 
-        request.session.pop("pending_otp_user_id", None)
+        user, created = User.objects.get_or_create(
+            phone=phone,
+            defaults={
+                "username": username,
+                "name": name,
+                "is_active": True,
+            },
+        )
+        if created and password:
+            user.set_password(password)
+            user.save(update_fields=["password"])
+
+        request.session.pop("otp_key", None)
         login(request, user)
         return redirect("home")
 
-    return render(request, "verify_otp.html", {"now": timezone.now()})
+    return render(request, "verify_otp.html")
 
 
 def login_view(request):
@@ -131,24 +140,24 @@ def login_view(request):
         password = request.POST.get("password", "")
 
         user = _find_user_by_login(login_value)
-        if user is not None and not user.is_active:
+        if user is None:
             return render(
                 request,
                 "login.html",
-                {"error": "Аккаунт ещё не активирован. Подтвердите OTP-код."},
+                {"error": "Неверный телефон/логин или пароль."},
             )
 
-        # PhoneOrUsernameBackend принимает логин или номер в параметре username
+        # Поскольку USERNAME_FIELD = "phone", передаём в authenticate именно user.phone
         authenticated_user = authenticate(
             request,
-            username=login_value,
+            phone=user.phone,
             password=password,
         )
         if authenticated_user is None:
             return render(
                 request,
                 "login.html",
-                {"error": "Неверный логин/телефон или пароль."},
+                {"error": "Неверный телефон/логин или пароль."},
             )
 
         login(request, authenticated_user)
