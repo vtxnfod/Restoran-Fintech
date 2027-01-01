@@ -1,10 +1,8 @@
 from datetime import timedelta
 import random
 from django.conf import settings
-from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from django.db.models import Q
 from django.utils import timezone
 
 
@@ -16,25 +14,7 @@ class User(AbstractUser):
         return self.phone or self.username
 
 
-class PhoneOrUsernameBackend(ModelBackend):
-    """Аутентификация по телефону (phone) или логину (username)."""
-
-    def authenticate(self, request, username=None, password=None, **kwargs):
-        login_value = (kwargs.get("phone") or username or "").strip()
-        if not login_value or not password:
-            return None
-
-        user = (
-            User.objects.filter(Q(username=login_value) | Q(phone=login_value))
-            .order_by("id")
-            .first()
-        )
-        if user and user.check_password(password) and self.user_can_authenticate(user):
-            return user
-        return None
-
-
-class OTPCode(models.Model):
+class OTP(models.Model):
     class Purpose(models.TextChoices):
         REGISTER = "register", "Registration"
         LOGIN = "login", "Login"

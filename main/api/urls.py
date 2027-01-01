@@ -24,10 +24,10 @@ urlpatterns = [
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
     # Auth & OTP endpoints (без префикса auth/)
-    path('register/', RegisterAPIView.as_view(), name='register'),
-    path('verify-otp/', VerifyOTPAPIView.as_view(), name='verify_otp'),
-    path('login/', LoginAPIView.as_view(), name='login'),
-    path('logout/', LogoutAPIView.as_view(), name='logout'),
+    path('api/register/', RegisterAPIView.as_view(), name='register'),
+    path('apiverify-otp/', VerifyOTPAPIView.as_view(), name='verify_otp'),
+    path('api/login/', LoginAPIView.as_view(), name='login'),
+    path('api/logout/', LogoutAPIView.as_view(), name='logout'),
 
     # Existing API endpoints
     path('orders/create/', CreateOrderAPIView.as_view()),

@@ -4,9 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
-from main.models import Otp
-
-User = get_user_model()
+from main.auth.auth_models import OTP
+from main.auth.auth_models import User
 
 
 def _find_user_by_login(login_value: str):
@@ -49,7 +48,7 @@ def register_view(request):
         otp_key = str(uuid.uuid4())
         code = "123456"  # Здесь подставишь генерацию случайного кода
 
-        Otp.objects.create(
+        OTP.objects.create(
             key=otp_key,
             mobile=phone,
             by="regis",
@@ -66,7 +65,7 @@ def register_view(request):
         request.session["otp_key"] = otp_key
         return redirect("verify_otp")
 
-    return render(request, "register.html")
+    return render(request, "auth/register.html")
 
 
 def verify_otp_view(request):
@@ -74,7 +73,7 @@ def verify_otp_view(request):
     if not otp_key:
         return redirect("register")
 
-    otp = Otp.objects.filter(key=otp_key, is_expired=False, is_confirmed=False).first()
+    otp = OTP.objects.filter(key=otp_key, is_expired=False, is_confirmed=False).first()
     if not otp:
         request.session.pop("otp_key", None)
         return redirect("register")
@@ -131,7 +130,7 @@ def verify_otp_view(request):
         login(request, user)
         return redirect("home")
 
-    return render(request, "verify_otp.html")
+    return render(request, "auth/otp.html")
 
 
 def login_view(request):
@@ -156,14 +155,14 @@ def login_view(request):
         if authenticated_user is None:
             return render(
                 request,
-                "login.html",
+                "auth/login.html",
                 {"error": "Неверный телефон/логин или пароль."},
             )
 
         login(request, authenticated_user)
         return redirect("home")
 
-    return render(request, "login.html")
+    return render(request, "auth/login.html")
 
 
 @login_required

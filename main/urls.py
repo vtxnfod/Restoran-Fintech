@@ -18,7 +18,7 @@ urlpatterns = [
     path("order/", order, name="order"),
     
     path("register/", register_view, name="register"),
-    path("verify-otp/", verify_otp_view, name="verify_otp"),
+    path("verify_otp/", verify_otp_view, name="verify_otp"),
     path("login/", login_view, name="login"),
     path("logout/", logout_view, name="logout"),
 ]  

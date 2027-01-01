@@ -1,7 +1,8 @@
-from django.db import models
-from django.utils.text import slugify
 import re
 from django.conf import settings
+from django.db import models
+from django.utils.text import slugify
+from .auth.auth_models import User, OTP
 
 
 class Restaurant(models.Model):

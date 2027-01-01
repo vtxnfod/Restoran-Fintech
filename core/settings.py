@@ -121,6 +121,9 @@ USE_I18N = True
 
 USE_TZ = True
 
+AUTH_USER_MODEL = "main.User" 
+
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
@@ -155,10 +158,9 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
 }
 
-AUTH_USER_MODEL = "main.User" 
 AUTHENTICATION_BACKENDS = [
-    "accounts.models.PhoneOrUsernameBackend",  # твой бэкенд по телефону или username
-    "django.contrib.auth.backends.ModelBackend",  # запасной стандартный бэкенд
+    "main.auth.backends.PhoneOrUsernameBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]
 
 LOGIN_URL = "login"
